@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FaChartLine, FaQuoteRight, FaUser, FaSignOutAlt, FaBars, FaTimes } from 'react-icons/fa';
+import { FaChartLine, FaQuoteRight, FaUser, FaSignOutAlt, FaBars, FaTimes, FaPlaneDeparture } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const PartnerHeader: React.FC = () => {
@@ -28,11 +28,9 @@ const PartnerHeader: React.FC = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
                     {/* Logo */}
-                    <Link to="/partner/dashboard" className="flex items-center gap-2 group">
-                        <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center text-white font-serif font-bold text-xl shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
-                            V
-                        </div>
-                        <span className="text-xl font-serif font-bold text-white tracking-wide">VoyageGen</span>
+                    <Link to="/partner/dashboard" className="flex items-center gap-2 text-2xl font-bold tracking-tighter cursor-pointer text-white drop-shadow-md z-50 group hover:opacity-90 transition-opacity">
+                        <FaPlaneDeparture className="text-emerald-400 group-hover:scale-110 transition-transform" />
+                        <span>Voyage<span className="text-white/70 font-light">Gen</span></span>
                     </Link>
 
                     {/* Desktop Navigation */}
