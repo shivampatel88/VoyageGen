@@ -2,6 +2,7 @@ import React, { useEffect, ReactNode } from 'react';
 import { BrowserRouter as Router, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import AnimatedRoutes from './components/AnimatedRoutes';
 
 interface LenisWrapperProps {
@@ -52,15 +53,17 @@ const LenisWrapper: React.FC<LenisWrapperProps> = ({ children }) => {
 
 const App: React.FC = () => {
     return (
-        <AuthProvider>
-            <Router>
-                <LenisWrapper>
-                    <div className="font-sans antialiased bg-black text-white selection:bg-emerald-500 selection:text-white">
-                        <AnimatedRoutes />
-                    </div>
-                </LenisWrapper>
-            </Router>
-        </AuthProvider>
+        <ThemeProvider>
+            <AuthProvider>
+                <Router>
+                    <LenisWrapper>
+                        <div className="font-sans antialiased app-root selection:bg-emerald-500 selection:text-white">
+                            <AnimatedRoutes />
+                        </div>
+                    </LenisWrapper>
+                </Router>
+            </AuthProvider>
+        </ThemeProvider>
     );
 };
 

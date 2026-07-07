@@ -9,6 +9,7 @@ import {
     FaSuitcase, FaClock, FaStar, FaArrowRight 
 } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import { getToastStyle } from '../../utils/theme';
 
 const AgentDashboard: React.FC = () => {
     const [requirements, setRequirements] = useState<any[]>([]);
@@ -68,11 +69,7 @@ const AgentDashboard: React.FC = () => {
                     toast.success(`Quote for ${data.destination} was viewed by the traveler!`, {
                         duration: 5000,
                         position: 'top-right',
-                        style: {
-                            background: '#18181b',
-                            color: '#fff',
-                            border: '1px solid #27272a',
-                        },
+                        style: getToastStyle(),
                     });
                 });
                 // Optionally refresh stats or quote list
@@ -102,11 +99,11 @@ const AgentDashboard: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center">
+            <div className="min-h-screen bg-[var(--color-bg-base)] flex items-center justify-center">
                 <div className="text-center">
                     <FaSpinner className="animate-spin text-4xl text-emerald-400 mx-auto mb-4" />
-                    <div className="text-white text-xl font-medium">Preparing your dashboard...</div>
-                    <div className="text-gray-400 text-sm mt-2">Fetching latest travel data</div>
+                    <div className="text-[var(--color-text-primary)] text-xl font-medium">Preparing your dashboard...</div>
+                    <div className="text-[var(--color-text-secondary)] text-sm mt-2">Fetching latest travel data</div>
                 </div>
             </div>
         );
@@ -135,12 +132,12 @@ const AgentDashboard: React.FC = () => {
             case 'QUOTES_READY': return 'bg-purple-500/20 text-purple-400 border-purple-500/30';
             case 'SENT_TO_USER': return 'bg-orange-500/20 text-orange-400 border-orange-500/30';
             case 'COMPLETED': return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
-            default: return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
+            default: return 'bg-gray-500/20 text-[var(--color-text-secondary)] border-gray-500/30';
         }
     };
 
     return (
-        <div className="min-h-screen bg-black text-white">
+        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 {/* Header */}
                 <motion.div
@@ -151,7 +148,7 @@ const AgentDashboard: React.FC = () => {
                     <h1 className="text-4xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent mb-2">
                         Agent Dashboard
                     </h1>
-                    <p className="text-gray-400 text-lg">Manage travel requirements and create amazing quotes</p>
+                    <p className="text-[var(--color-text-secondary)] text-lg">Manage travel requirements and create amazing quotes</p>
                 </motion.div>
 
                 {/* Stats Overview */}
@@ -172,13 +169,13 @@ const AgentDashboard: React.FC = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 + i * 0.1 }}
-                            className="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/50 rounded-2xl p-6 hover:border-zinc-700/50 transition-all duration-300"
+                            className="card-surface backdrop-blur-xl rounded-2xl p-6 hover:border-zinc-700/50 transition-all duration-300"
                         >
                             <div className="flex items-center justify-between mb-4">
                                 <div className={`text-2xl ${stat.color}`}>{stat.icon}</div>
-                                <span className="text-3xl font-bold text-white">{stat.value}</span>
+                                <span className="text-3xl font-bold text-[var(--color-text-primary)]">{stat.value}</span>
                             </div>
-                            <p className="text-gray-400 text-sm font-medium">{stat.label}</p>
+                            <p className="text-[var(--color-text-secondary)] text-sm font-medium">{stat.label}</p>
                         </motion.div>
                     ))}
                 </motion.div>
@@ -195,8 +192,8 @@ const AgentDashboard: React.FC = () => {
                                 <FaStar className="text-emerald-400 text-xl" />
                             </div>
                             <div>
-                                <h2 className="text-2xl font-bold text-white">Quote Intelligence</h2>
-                                <p className="text-gray-400 text-sm">Real-time engagement insights and AI recommendations</p>
+                                <h2 className="text-2xl font-bold text-[var(--color-text-primary)]">Quote Intelligence</h2>
+                                <p className="text-[var(--color-text-secondary)] text-sm">Real-time engagement insights and AI recommendations</p>
                             </div>
                         </div>
 
@@ -206,22 +203,22 @@ const AgentDashboard: React.FC = () => {
                                 .sort((a, b) => b.viewCount - a.viewCount)
                                 .slice(0, 3)
                                 .map((quote) => (
-                                    <div key={quote._id} className="bg-black/40 border border-white/5 rounded-2xl p-6 hover:border-emerald-500/30 transition-all group">
+                                    <div key={quote._id} className="bg-[var(--color-bg-surface-hover)] border border-[var(--color-border-subtle)] rounded-2xl p-6 hover:border-emerald-500/30 transition-all group">
                                         <div className="flex justify-between items-start mb-4">
                                             <div>
-                                                <h4 className="font-bold text-white group-hover:text-emerald-400 transition-colors uppercase text-xs tracking-wider">High Engagement</h4>
-                                                <p className="text-lg font-bold text-white">{quote.requirementId?.destination}</p>
+                                                <h4 className="font-bold text-[var(--color-text-primary)] group-hover:text-emerald-400 transition-colors uppercase text-xs tracking-wider">High Engagement</h4>
+                                                <p className="text-lg font-bold text-[var(--color-text-primary)]">{quote.requirementId?.destination}</p>
                                             </div>
                                             <div className="text-right">
                                                 <div className="text-2xl font-black text-emerald-400">{quote.viewCount}</div>
-                                                <div className="text-[10px] text-gray-500 uppercase font-bold">Total Views</div>
+                                                <div className="text-[10px] text-[var(--color-text-muted)] uppercase font-bold">Total Views</div>
                                             </div>
                                         </div>
                                         
                                         <div className="space-y-3 mb-6">
                                             <div className="flex justify-between text-xs">
-                                                <span className="text-gray-500">Last View</span>
-                                                <span className="text-gray-300">{new Date(quote.lastViewedAt).toLocaleTimeString()}</span>
+                                                <span className="text-[var(--color-text-muted)]">Last View</span>
+                                                <span className="text-[var(--color-text-secondary)]">{new Date(quote.lastViewedAt).toLocaleTimeString()}</span>
                                             </div>
                                             {quote.viewCount >= 3 && (
                                                 <div className="bg-emerald-500/10 text-emerald-400 p-3 rounded-lg text-xs font-medium border border-emerald-500/20 animate-pulse">
@@ -232,7 +229,7 @@ const AgentDashboard: React.FC = () => {
 
                                         <Link 
                                             to={`/agent/requirement/${quote.requirementId?._id || quote.requirementId}`}
-                                            className="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-emerald-500 text-white hover:text-black py-3 rounded-xl transition-all text-sm font-bold"
+                                            className="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-emerald-500 text-[var(--color-text-primary)] hover:text-black py-3 rounded-xl transition-all text-sm font-bold"
                                         >
                                             View Requirement <FaArrowRight className="text-xs" />
                                         </Link>
@@ -248,17 +245,17 @@ const AgentDashboard: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 }}
                 >
-                    <h2 className="text-2xl font-bold text-white mb-6">Recent Requirements</h2>
+                    <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-6">Recent Requirements</h2>
                     
                     {requirements.length === 0 ? (
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            className="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/50 rounded-2xl p-12 text-center"
+                            className="card-surface backdrop-blur-xl rounded-2xl p-12 text-center"
                         >
                             <FaSuitcase className="text-6xl text-gray-600 mx-auto mb-4" />
-                            <h3 className="text-xl font-semibold text-gray-300 mb-2">No requirements yet</h3>
-                            <p className="text-gray-500">Travel requirements will appear here once customers submit them</p>
+                            <h3 className="text-xl font-semibold text-[var(--color-text-secondary)] mb-2">No requirements yet</h3>
+                            <p className="text-[var(--color-text-muted)]">Travel requirements will appear here once customers submit them</p>
                         </motion.div>
                     ) : (
                         <div className="grid gap-6">
@@ -271,7 +268,7 @@ const AgentDashboard: React.FC = () => {
                                 >
                                     <Link
                                         to={`/agent/requirement/${req._id}`}
-                                        className="group block bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/50 rounded-2xl p-8 hover:border-emerald-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/5"
+                                        className="group block card-surface backdrop-blur-xl rounded-2xl p-8 hover:border-emerald-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/5"
                                     >
                                         <div className="flex justify-between items-start mb-6">
                                             <div className="flex-1">
@@ -280,31 +277,31 @@ const AgentDashboard: React.FC = () => {
                                                         <FaMapMarkerAlt className="text-emerald-400 text-lg" />
                                                     </div>
                                                     <div>
-                                                        <h3 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
+                                                        <h3 className="text-2xl font-bold text-[var(--color-text-primary)] group-hover:text-emerald-400 transition-colors">
                                                             {req.destination}
                                                         </h3>
-                                                        <p className="text-gray-400">{req.tripType}</p>
+                                                        <p className="text-[var(--color-text-secondary)]">{req.tripType}</p>
                                                     </div>
                                                 </div>
                                                 
                                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                                    <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-lg">
+                                                    <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-lg">
                                                         <FaUsers className="text-emerald-400 text-sm" />
-                                                        <span className="text-sm text-gray-300">
+                                                        <span className="text-sm text-[var(--color-text-secondary)]">
                                                             {req.pax.adults} Adults{req.pax.children > 0 && `, ${req.pax.children} Children`}
                                                         </span>
                                                     </div>
-                                                    <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-lg">
+                                                    <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-lg">
                                                         <FaCalendarAlt className="text-emerald-400 text-sm" />
-                                                        <span className="text-sm text-gray-300">{req.duration || 0} Days</span>
+                                                        <span className="text-sm text-[var(--color-text-secondary)]">{req.duration || 0} Days</span>
                                                     </div>
-                                                    <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-lg">
+                                                    <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-lg">
                                                         <FaMoneyBillWave className="text-emerald-400 text-sm" />
-                                                        <span className="text-sm text-gray-300">₹{req.budget?.toLocaleString() || 'Not specified'}</span>
+                                                        <span className="text-sm text-[var(--color-text-secondary)]">₹{req.budget?.toLocaleString() || 'Not specified'}</span>
                                                     </div>
-                                                    <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-lg">
+                                                    <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-lg">
                                                         <FaStar className="text-emerald-400 text-sm" />
-                                                        <span className="text-sm text-gray-300">{req.hotelStar || 0}⭐ Hotel</span>
+                                                        <span className="text-sm text-[var(--color-text-secondary)]">{req.hotelStar || 0}⭐ Hotel</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -322,7 +319,7 @@ const AgentDashboard: React.FC = () => {
                                         
                                         {req.description && (
                                             <div className="border-t border-zinc-800/50 pt-4">
-                                                <p className="text-gray-400 text-sm line-clamp-2">{req.description}</p>
+                                                <p className="text-[var(--color-text-secondary)] text-sm line-clamp-2">{req.description}</p>
                                             </div>
                                         )}
                                     </Link>

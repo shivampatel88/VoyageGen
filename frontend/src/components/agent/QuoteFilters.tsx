@@ -17,21 +17,21 @@ const QuoteFilters: React.FC<QuoteFiltersProps> = ({
     return (
         <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
             <div className="relative">
-                <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+                <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                 <input
                     type="text"
                     placeholder="Search quotes..."
                     value={searchTerm}
                     onChange={(e) => onSearchChange(e.target.value)}
-                    className="w-full sm:w-64 bg-zinc-900 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm focus:border-emerald-500 outline-none transition-all"
+                    className="w-full sm:w-64 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-sm focus:border-emerald-500 outline-none transition-all"
                 />
             </div>
             <div className="relative">
-                <FaFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+                <FaFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                 <select
                     value={filterStatus}
                     onChange={(e) => onFilterChange(e.target.value)}
-                    className="w-full sm:w-48 bg-zinc-900 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm focus:border-emerald-500 outline-none appearance-none cursor-pointer"
+                    className="w-full sm:w-48 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-sm focus:border-emerald-500 outline-none appearance-none cursor-pointer"
                 >
                     <option value="ALL">All Status</option>
                     <option value="DRAFT">Draft</option>

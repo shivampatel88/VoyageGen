@@ -24,16 +24,16 @@ const FeatureBento: React.FC = () => {
     }, []);
 
     return (
-        <section id="features" className="py-32 bg-black text-white relative overflow-hidden">
+        <section id="features" className="py-32 bg-[var(--color-bg-base)] text-[var(--color-text-primary)] relative overflow-hidden">
             {/* Background Glows */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-900/10 rounded-full blur-[150px] pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="text-center mb-20 animate-[slideUp_1s_ease-out_forwards]">
                     <span className="text-emerald-400 font-mono text-sm tracking-widest uppercase mb-4 block">The VoyageGen Advantage</span>
-                    <h2 className="text-5xl md:text-6xl font-black mb-6 tracking-tight">
+                    <h2 className="text-5xl md:text-6xl font-black mb-6 tracking-tight text-[var(--color-text-primary)]">
                         Everything you need.<br/>
-                        <span className="text-white/50 font-light font-serif italic">Nothing you don't.</span>
+                        <span className="text-[var(--color-text-muted)] font-light font-serif italic">Nothing you don't.</span>
                     </h2>
                 </div>
 
@@ -46,11 +46,11 @@ const FeatureBento: React.FC = () => {
                     >
                         <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                         <div className="relative z-10">
-                            <div className="w-16 h-16 bg-black/50 border border-white/20 rounded-2xl flex items-center justify-center mb-8 text-emerald-400 text-3xl group-hover:scale-110 transition-transform duration-500">
+                            <div className="w-16 h-16 bg-[var(--color-bg-base)]/50 border border-[var(--color-border-strong)] rounded-2xl flex items-center justify-center mb-8 text-emerald-400 text-3xl group-hover:scale-110 transition-transform duration-500">
                                 <FaRobot />
                             </div>
-                            <h3 className="text-4xl font-black tracking-tight mb-4">Dual-LLM Architecture</h3>
-                            <p className="text-white/60 text-xl leading-relaxed max-w-lg">
+                            <h3 className="text-4xl font-black tracking-tight mb-4 text-[var(--color-text-primary)]">Dual-LLM Architecture</h3>
+                            <p className="text-[var(--color-text-secondary)] text-xl leading-relaxed max-w-lg">
                                 We combine Gemini's unparalleled embedding search with Groq's blindingly fast generative capabilities to craft perfect itineraries in milliseconds.
                             </p>
                         </div>
@@ -72,8 +72,8 @@ const FeatureBento: React.FC = () => {
                         <div className="w-12 h-12 bg-yellow-500/10 border border-yellow-500/20 rounded-xl flex items-center justify-center mb-6 text-yellow-500 text-xl group-hover:animate-bounce">
                             <FaBolt />
                         </div>
-                        <h3 className="text-2xl font-bold mb-2">Instant Quoting</h3>
-                        <p className="text-white/60 text-sm leading-relaxed">
+                        <h3 className="text-2xl font-bold mb-2 text-[var(--color-text-primary)]">Instant Quoting</h3>
+                        <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed">
                             Stop doing math. Generates itemized cost breakdowns with your markup applied automatically.
                         </p>
                     </div>
@@ -86,8 +86,8 @@ const FeatureBento: React.FC = () => {
                         <div className="w-12 h-12 bg-blue-500/10 border border-blue-500/20 rounded-xl flex items-center justify-center mb-6 text-blue-400 text-xl group-hover:rotate-12 transition-transform">
                             <FaListAlt />
                         </div>
-                        <h3 className="text-2xl font-bold mb-2">Day-by-Day Plans</h3>
-                        <p className="text-white/60 text-sm leading-relaxed">
+                        <h3 className="text-2xl font-bold mb-2 text-[var(--color-text-primary)]">Day-by-Day Plans</h3>
+                        <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed">
                             AI writes the narrative. It includes hotel details, transport timelines, and daily activities.
                         </p>
                     </div>
@@ -100,8 +100,8 @@ const FeatureBento: React.FC = () => {
                         <div className="w-12 h-12 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center justify-center mb-6 text-red-400 text-xl group-hover:scale-110 transition-transform">
                             <FaFilePdf />
                         </div>
-                        <h3 className="text-2xl font-bold mb-2">PDF Export</h3>
-                        <p className="text-white/60 text-sm leading-relaxed">
+                        <h3 className="text-2xl font-bold mb-2 text-[var(--color-text-primary)]">PDF Export</h3>
+                        <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed">
                             Download a beautifully branded, client-ready PDF document with a single click.
                         </p>
                     </div>
@@ -114,8 +114,8 @@ const FeatureBento: React.FC = () => {
                         <div className="w-12 h-12 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-center justify-center mb-6 text-purple-400 text-xl group-hover:-rotate-12 transition-transform">
                             <FaLink />
                         </div>
-                        <h3 className="text-2xl font-bold mb-2">Token-Secured Links</h3>
-                        <p className="text-white/60 text-sm leading-relaxed">
+                        <h3 className="text-2xl font-bold mb-2 text-[var(--color-text-primary)]">Token-Secured Links</h3>
+                        <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed">
                             Share live URLs with your clients. They view the quote without ever needing to login.
                         </p>
                     </div>
@@ -128,8 +128,8 @@ const FeatureBento: React.FC = () => {
                         <div className="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center mb-6 text-emerald-400 text-xl group-hover:translate-x-2 transition-transform">
                             <FaExchangeAlt />
                         </div>
-                        <h3 className="text-2xl font-bold mb-2">Multi-Quote Comparison</h3>
-                        <p className="text-white/60 text-sm leading-relaxed">
+                        <h3 className="text-2xl font-bold mb-2 text-[var(--color-text-primary)]">Multi-Quote Comparison</h3>
+                        <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed">
                             Generate multiple variations (e.g., Luxury vs. Standard) and let clients compare easily.
                         </p>
                     </div>

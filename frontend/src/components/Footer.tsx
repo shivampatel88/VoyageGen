@@ -3,7 +3,7 @@ import { FaPlaneDeparture, FaTwitter, FaInstagram, FaLinkedin } from 'react-icon
 
 const Footer: React.FC = () => {
     return (
-        <footer className="bg-black text-white py-12 border-t border-white/10 relative overflow-hidden">
+        <footer className="bg-[var(--color-bg-base)] text-[var(--color-text-primary)] py-12 border-t border-[var(--color-border)] relative overflow-hidden">
             {/* Subtle bottom glow */}
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-10 bg-emerald-500/20 blur-[50px] pointer-events-none" />
 
@@ -15,13 +15,13 @@ const Footer: React.FC = () => {
                     </div>
 
                     <div className="flex gap-8">
-                        <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-emerald-400/50 hover:bg-emerald-400/10 transition-all"><FaTwitter size={18} /></a>
-                        <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-emerald-400/50 hover:bg-emerald-400/10 transition-all"><FaInstagram size={18} /></a>
-                        <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-emerald-400/50 hover:bg-emerald-400/10 transition-all"><FaLinkedin size={18} /></a>
+                        <a href="#" className="w-10 h-10 rounded-full bg-[var(--color-bg-glass)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-emerald-400/50 hover:bg-emerald-400/10 transition-all"><FaTwitter size={18} /></a>
+                        <a href="#" className="w-10 h-10 rounded-full bg-[var(--color-bg-glass)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-emerald-400/50 hover:bg-emerald-400/10 transition-all"><FaInstagram size={18} /></a>
+                        <a href="#" className="w-10 h-10 rounded-full bg-[var(--color-bg-glass)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-emerald-400/50 hover:bg-emerald-400/10 transition-all"><FaLinkedin size={18} /></a>
                     </div>
                 </div>
 
-                <div className="flex flex-col md:flex-row justify-between items-center text-sm text-white/40 border-t border-white/10 pt-8 mt-8">
+                <div className="flex flex-col md:flex-row justify-between items-center text-sm text-[var(--color-text-muted)] border-t border-[var(--color-border)] pt-8 mt-8">
                     <p>&copy; {new Date().getFullYear()} VoyageGen AI. All rights reserved.</p>
                     <div className="flex gap-8 mt-6 md:mt-0">
                         <a href="#" className="hover:text-emerald-400 transition-colors">Privacy Policy</a>

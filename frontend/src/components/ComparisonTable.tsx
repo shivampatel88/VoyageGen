@@ -55,22 +55,22 @@ const ComparisonTable: React.FC = () => {
 
     const renderIcon = (value: boolean | string) => {
         if (typeof value === 'string') {
-            return <span className="font-bold text-white tracking-wide">{value}</span>;
+            return <span className="font-bold text-[var(--color-text-primary)] tracking-wide">{value}</span>;
         }
         if (value === true) return <FaCheck className="text-emerald-400 text-xl drop-shadow-[0_0_10px_rgba(16,185,129,0.8)]" />;
         if (value === 'partial') return <FaMinus className="text-yellow-500/80 text-xl" />;
-        return <FaTimes className="text-white/20 text-xl font-light" />;
+        return <FaTimes className="text-[var(--color-text-muted)] text-xl font-light" />;
     };
 
     return (
-        <section id="comparison" className="py-32 bg-black relative">
+        <section id="comparison" className="py-32 bg-[var(--color-bg-base)] relative">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-emerald-900/10 blur-[120px] pointer-events-none rounded-[100%]" />
             
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="text-center mb-24">
                     <span className="text-emerald-400 font-mono text-sm tracking-widest uppercase mb-4 block">The Unfair Advantage</span>
-                    <h2 className="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight">
-                        Why We Wipe The Floor <br /> <span className="text-white/40 italic font-serif">With The Competition.</span>
+                    <h2 className="text-5xl md:text-6xl font-black text-[var(--color-text-primary)] mb-6 tracking-tight">
+                        Why We Wipe The Floor <br /> <span className="text-[var(--color-text-muted)] italic font-serif">With The Competition.</span>
                     </h2>
                 </div>
 
@@ -79,25 +79,25 @@ const ComparisonTable: React.FC = () => {
                         <table className="w-full text-left border-collapse min-w-[900px]">
                             <thead>
                                 <tr>
-                                    <th className="p-6 text-white/50 font-medium font-mono text-sm uppercase tracking-wider w-[25%] border-b border-white/10">Feature</th>
+                                    <th className="p-6 text-[var(--color-text-secondary)] font-medium font-mono text-sm uppercase tracking-wider w-[25%] border-b border-[var(--color-border)]">Feature</th>
                                     
-                                    <th className="p-6 text-center border-b border-white/10 relative w-[20%]">
+                                    <th className="p-6 text-center border-b border-[var(--color-border)] relative w-[20%]">
                                         <div className="absolute inset-0 bg-emerald-500/10 rounded-t-2xl border-t border-l border-r border-emerald-500/30" />
                                         <div className="relative z-10 inline-block px-5 py-2 bg-emerald-500/20 text-emerald-400 rounded-full font-black text-sm tracking-widest shadow-[0_0_20px_rgba(16,185,129,0.4)]">
                                             VOYAGEGEN
                                         </div>
                                     </th>
                                     
-                                    <th className="p-6 font-bold text-white/70 text-center border-b border-white/10 w-[18%]">Traditional Agent</th>
-                                    <th className="p-6 font-bold text-white/70 text-center border-b border-white/10 w-[18%]">Typical OTAs</th>
-                                    <th className="p-6 font-bold text-white/70 text-center border-b border-white/10 w-[18%]">Generic ChatGPT</th>
+                                    <th className="p-6 font-bold text-[var(--color-text-secondary)] text-center border-b border-[var(--color-border)] w-[18%]">Traditional Agent</th>
+                                    <th className="p-6 font-bold text-[var(--color-text-secondary)] text-center border-b border-[var(--color-border)] w-[18%]">OTA (Expedia/Booking)</th>
+                                    <th className="p-6 font-bold text-[var(--color-text-secondary)] text-center border-b border-[var(--color-border)] w-[18%]">Generic ChatGPT</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-white/5">
+                            <tbody className="divide-y divide-[var(--color-border)]">
                                 {features.map((item, idx) => (
-                                    <tr key={idx} className="group hover:bg-white/[0.02] transition-colors">
+                                    <tr key={idx} className="group hover:bg-[var(--color-bg-surface)] transition-colors">
                                         <td className="p-6">
-                                            <div className="font-bold text-white text-lg tracking-tight">{item.name}</div>
+                                            <div className="font-bold text-[var(--color-text-primary)] text-lg tracking-tight">{item.name}</div>
                                             <div className="text-sm text-white/40 mt-1 leading-relaxed pr-4">{item.desc}</div>
                                         </td>
                                         

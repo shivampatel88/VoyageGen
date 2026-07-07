@@ -44,12 +44,12 @@ const TestimonialsWall: React.FC = () => {
     const marqueeItems = [...testimonials, ...testimonials];
 
     return (
-        <section className="py-32 bg-black overflow-hidden relative">
+        <section className="py-32 bg-[var(--color-bg-base)] overflow-hidden relative">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-900/5 to-transparent pointer-events-none" />
 
             <div className="text-center mb-16 relative z-10 px-6">
                 <span className="text-blue-400 font-mono text-sm tracking-widest uppercase mb-4 block">Wall of Love</span>
-                <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
+                <h2 className="text-4xl md:text-5xl font-black text-[var(--color-text-primary)] mb-6">
                     Trusted by <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Elite Agents.</span>
                 </h2>
             </div>
@@ -61,14 +61,14 @@ const TestimonialsWall: React.FC = () => {
                             <div className="flex gap-1 text-emerald-400 mb-6">
                                 {[...Array(item.rating)].map((_, i) => <FaStar key={i} />)}
                             </div>
-                            <p className="text-white/80 text-lg leading-relaxed mb-8 whitespace-normal font-light">
+                            <p className="text-[var(--color-text-secondary)] text-lg leading-relaxed mb-8 whitespace-normal font-light">
                                 "{item.text}"
                             </p>
                             <div className="flex items-center gap-4">
-                                <img src={item.avatar} alt={item.name} className="w-12 h-12 rounded-full border border-white/20 object-cover" />
+                                <img src={item.avatar} alt={item.name} className="w-12 h-12 rounded-full border border-[var(--color-border-strong)] object-cover" />
                                 <div>
-                                    <h4 className="text-white font-bold text-sm tracking-wide">{item.name}</h4>
-                                    <p className="text-white/40 text-xs">{item.role}</p>
+                                    <h4 className="text-[var(--color-text-primary)] font-bold text-sm tracking-wide">{item.name}</h4>
+                                    <p className="text-[var(--color-text-muted)] text-xs">{item.role}</p>
                                 </div>
                             </div>
                         </div>

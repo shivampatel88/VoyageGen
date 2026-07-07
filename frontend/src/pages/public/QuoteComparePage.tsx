@@ -87,7 +87,7 @@ const Badge = ({ label, icon, color }: { label: string; icon: React.ReactNode; c
 // ─── Star Rating Component ────────────────────────────────────────────────────
 
 const StarRating = ({ rating }: { rating?: number }) => {
-    if (!rating) return <span className="text-gray-600 text-xs">No rating</span>;
+    if (!rating) return <span className="text-[var(--color-text-muted)] text-xs">No rating</span>;
     return (
         <span className="flex items-center gap-1 text-yellow-400 text-xs font-bold">
             <FaStar /> {rating.toFixed(1)}
@@ -100,16 +100,16 @@ const StarRating = ({ rating }: { rating?: number }) => {
 const ItineraryAccordion = ({ itinerary }: { itinerary: any[] }) => {
     const [open, setOpen] = useState(false);
     if (!itinerary || itinerary.length === 0) {
-        return <p className="text-gray-600 text-sm italic">No itinerary generated yet</p>;
+        return <p className="text-[var(--color-text-muted)] text-sm italic">No itinerary generated yet</p>;
     }
     return (
         <div>
             <button
                 onClick={() => setOpen(o => !o)}
-                className="flex items-center justify-between w-full text-sm text-gray-300 hover:text-white transition-colors py-2 border-b border-white/10"
+                className="flex items-center justify-between w-full text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors py-2 border-b border-[var(--color-border)]"
             >
                 <span className="font-medium">{itinerary.length}-Day Itinerary</span>
-                {open ? <FaChevronUp className="text-xs text-emerald-400" /> : <FaChevronDown className="text-xs text-gray-500" />}
+                {open ? <FaChevronUp className="text-xs text-emerald-400" /> : <FaChevronDown className="text-xs text-[var(--color-text-muted)]" />}
             </button>
             <AnimatePresence>
                 {open && (
@@ -125,8 +125,8 @@ const ItineraryAccordion = ({ itinerary }: { itinerary: any[] }) => {
                                 <div key={i} className="flex gap-2 text-xs">
                                     <span className="shrink-0 w-14 text-emerald-400 font-bold">Day {day.day}</span>
                                     <div>
-                                        <p className="text-gray-200 font-medium">{day.title}</p>
-                                        {day.highlight && <p className="text-gray-500">{day.highlight}</p>}
+                                        <p className="text-[var(--color-text-primary)] font-medium">{day.title}</p>
+                                        {day.highlight && <p className="text-[var(--color-text-muted)]">{day.highlight}</p>}
                                     </div>
                                 </div>
                             ))}
@@ -167,10 +167,10 @@ const QuoteColumn: React.FC<QuoteColumnProps> = ({ quote, insights, cheapestFina
                 isAccepted
                     ? 'border-emerald-500 shadow-2xl shadow-emerald-500/20 ring-1 ring-emerald-500/40'
                     : isOtherAccepted
-                    ? 'border-white/5 opacity-40 scale-[0.98]'
+                    ? 'border-[var(--color-border-subtle)] opacity-40 scale-[0.98]'
                     : isCheapest
                     ? 'border-emerald-500/30 shadow-xl shadow-emerald-500/10'
-                    : 'border-white/10 hover:border-white/20 hover:shadow-xl'
+                    : 'border-[var(--color-border)] hover:border-white/20 hover:shadow-xl'
             }`}
         >
             {/* Accepted overlay banner */}
@@ -186,18 +186,18 @@ const QuoteColumn: React.FC<QuoteColumnProps> = ({ quote, insights, cheapestFina
                 isBestValue ? 'bg-gradient-to-r from-yellow-400 to-orange-400' :
                 isCheapest ? 'bg-gradient-to-r from-emerald-400 to-teal-400' :
                 isTopRated ? 'bg-gradient-to-r from-blue-400 to-purple-400' :
-                'bg-white/10'
+                'bg-[var(--color-bg-surface-hover)]'
             }`} />
 
-            <div className={`flex-1 flex flex-col p-6 space-y-5 bg-zinc-900/80 ${isAccepted ? 'pt-10' : ''}`}>
+            <div className={`flex-1 flex flex-col p-6 space-y-5 bg-[var(--color-bg-surface)] ${isAccepted ? 'pt-10' : ''}`}>
 
                 {/* Partner Header */}
                 <div>
-                    <h3 className="text-lg font-serif font-bold text-white leading-tight">{quote.partner.name}</h3>
+                    <h3 className="text-lg font-serif font-bold text-[var(--color-text-primary)] leading-tight">{quote.partner.name}</h3>
                     <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                         <StarRating rating={quote.partner.rating} />
                         {quote.partner.totalReviews ? (
-                            <span className="text-gray-600 text-xs">({quote.partner.totalReviews} reviews)</span>
+                            <span className="text-[var(--color-text-muted)] text-xs">({quote.partner.totalReviews} reviews)</span>
                         ) : null}
                     </div>
 
@@ -205,7 +205,7 @@ const QuoteColumn: React.FC<QuoteColumnProps> = ({ quote, insights, cheapestFina
                     {quote.partner.specialties && quote.partner.specialties.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-2">
                             {quote.partner.specialties.slice(0, 3).map((s, i) => (
-                                <span key={i} className="text-[10px] bg-white/5 border border-white/10 px-2 py-0.5 rounded-md text-gray-400">
+                                <span key={i} className="text-[10px] bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded-md text-[var(--color-text-secondary)]">
                                     {s}
                                 </span>
                             ))}
@@ -222,16 +222,16 @@ const QuoteColumn: React.FC<QuoteColumnProps> = ({ quote, insights, cheapestFina
                 </div>
 
                 {/* Price Block */}
-                <div className="bg-black/40 rounded-xl p-4 border border-white/5">
+                <div className="bg-[var(--color-bg-surface)] rounded-xl p-4 border border-[var(--color-border-subtle)]">
                     <div className="flex items-end justify-between">
                         <div>
-                            <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">Total Price</p>
-                            <p className="text-3xl font-black text-white">
+                            <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider mb-1">Total Price</p>
+                            <p className="text-3xl font-black text-[var(--color-text-primary)]">
                                 ₹{quote.costs.final.toLocaleString('en-IN')}
                             </p>
                         </div>
                         <div className="text-right">
-                            <p className="text-xs text-gray-500 mb-1">per person</p>
+                            <p className="text-xs text-[var(--color-text-muted)] mb-1">per person</p>
                             <p className="text-lg font-bold text-emerald-400">
                                 ₹{Math.round(quote.costs.perHead).toLocaleString('en-IN')}
                             </p>
@@ -252,9 +252,9 @@ const QuoteColumn: React.FC<QuoteColumnProps> = ({ quote, insights, cheapestFina
                             { label: 'Transport', val: quote.costs.breakdown.transport, color: 'bg-purple-500' },
                             { label: 'Activities', val: quote.costs.breakdown.activities, color: 'bg-emerald-500' },
                         ].filter(b => b.val > 0).map(b => (
-                            <div key={b.label} className="flex items-center gap-2 text-xs text-gray-500">
+                            <div key={b.label} className="flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
                                 <span className="w-14 shrink-0">{b.label}</span>
-                                <div className="flex-1 bg-white/5 rounded-full h-1.5">
+                                <div className="flex-1 bg-[var(--color-bg-surface-2)] rounded-full h-1.5">
                                     <div
                                         className={`h-1.5 rounded-full ${b.color}`}
                                         style={{ width: `${Math.min(100, (b.val / quote.costs.net) * 100)}%` }}
@@ -269,15 +269,15 @@ const QuoteColumn: React.FC<QuoteColumnProps> = ({ quote, insights, cheapestFina
                 {/* Hotels */}
                 {quote.hotels.length > 0 && (
                     <div>
-                        <p className="text-xs uppercase tracking-widest text-gray-500 font-bold flex items-center gap-2 mb-2">
+                        <p className="text-xs uppercase tracking-widest text-[var(--color-text-muted)] font-bold flex items-center gap-2 mb-2">
                             <FaHotel className="text-blue-400" /> Accommodation
                         </p>
                         <div className="space-y-2">
                             {quote.hotels.map((h, i) => (
-                                <div key={i} className="bg-black/30 rounded-lg p-3 border border-white/5">
-                                    <p className="text-sm font-semibold text-white">{h.name}</p>
-                                    <p className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
-                                        <FaMapMarkerAlt className="text-gray-600" />
+                                <div key={i} className="bg-[var(--color-bg-surface-2)] rounded-lg p-3 border border-[var(--color-border-subtle)]">
+                                    <p className="text-sm font-semibold text-[var(--color-text-primary)]">{h.name}</p>
+                                    <p className="text-xs text-[var(--color-text-muted)] flex items-center gap-1 mt-0.5">
+                                        <FaMapMarkerAlt className="text-[var(--color-text-muted)]" />
                                         {h.location} · {h.roomType} · {h.nights} nights
                                     </p>
                                 </div>
@@ -289,12 +289,12 @@ const QuoteColumn: React.FC<QuoteColumnProps> = ({ quote, insights, cheapestFina
                 {/* Activities */}
                 {quote.activities.length > 0 && (
                     <div>
-                        <p className="text-xs uppercase tracking-widest text-gray-500 font-bold flex items-center gap-2 mb-2">
+                        <p className="text-xs uppercase tracking-widest text-[var(--color-text-muted)] font-bold flex items-center gap-2 mb-2">
                             <FaTicketAlt className="text-purple-400" /> Activities
                         </p>
                         <ul className="space-y-1">
                             {quote.activities.map((a, i) => (
-                                <li key={i} className="flex items-start gap-2 text-xs text-gray-300">
+                                <li key={i} className="flex items-start gap-2 text-xs text-[var(--color-text-secondary)]">
                                     <FaCheckCircle className="text-emerald-500 mt-0.5 shrink-0" />
                                     {a.name}
                                 </li>
@@ -305,7 +305,7 @@ const QuoteColumn: React.FC<QuoteColumnProps> = ({ quote, insights, cheapestFina
 
                 {/* Itinerary Accordion */}
                 <div>
-                    <p className="text-xs uppercase tracking-widest text-gray-500 font-bold flex items-center gap-2 mb-2">
+                    <p className="text-xs uppercase tracking-widest text-[var(--color-text-muted)] font-bold flex items-center gap-2 mb-2">
                         <FaCalendarAlt className="text-emerald-400" /> Itinerary Preview
                     </p>
                     <ItineraryAccordion itinerary={quote.itinerary} />
@@ -390,9 +390,9 @@ const QuoteComparePage: React.FC = () => {
     // ── Loading ──────────────────────────────────────────────
     if (loading) {
         return (
-            <div className="min-h-screen bg-zinc-950 flex flex-col items-center justify-center gap-4">
+            <div className="min-h-screen bg-[var(--color-bg-base)] flex flex-col items-center justify-center gap-4">
                 <FaSpinner className="animate-spin text-4xl text-emerald-500" />
-                <p className="text-gray-500 text-sm">Loading your comparison…</p>
+                <p className="text-[var(--color-text-muted)] text-sm">Loading your comparison…</p>
             </div>
         );
     }
@@ -400,13 +400,13 @@ const QuoteComparePage: React.FC = () => {
     // ── Error ────────────────────────────────────────────────
     if (error || !data) {
         return (
-            <div className="min-h-screen bg-zinc-950 flex flex-col items-center justify-center p-6 text-center gap-6">
+            <div className="min-h-screen bg-[var(--color-bg-base)] flex flex-col items-center justify-center p-6 text-center gap-6">
                 <FaTimesCircle className="text-6xl text-red-500" />
                 <div>
-                    <h1 className="text-2xl font-bold text-white mb-2">Link Unavailable</h1>
-                    <p className="text-gray-400 max-w-sm">{error || 'This comparison link is invalid or has expired.'}</p>
+                    <h1 className="text-2xl font-bold text-[var(--color-text-primary)] mb-2">Link Unavailable</h1>
+                    <p className="text-[var(--color-text-secondary)] max-w-sm">{error || 'This comparison link is invalid or has expired.'}</p>
                 </div>
-                <p className="text-gray-600 text-sm">Please contact your travel agent for a new link.</p>
+                <p className="text-[var(--color-text-muted)] text-sm">Please contact your travel agent for a new link.</p>
             </div>
         );
     }
@@ -418,11 +418,11 @@ const QuoteComparePage: React.FC = () => {
     // ── No quotes sent yet ────────────────────────────────────
     if (!hasQuotes) {
         return (
-            <div className="min-h-screen bg-zinc-950 flex flex-col items-center justify-center p-6 text-center gap-6">
+            <div className="min-h-screen bg-[var(--color-bg-base)] flex flex-col items-center justify-center p-6 text-center gap-6">
                 <FaTh className="text-6xl text-gray-700" />
                 <div>
-                    <h1 className="text-2xl font-bold text-white mb-2">No Quotes Ready Yet</h1>
-                    <p className="text-gray-400 max-w-sm">
+                    <h1 className="text-2xl font-bold text-[var(--color-text-primary)] mb-2">No Quotes Ready Yet</h1>
+                    <p className="text-[var(--color-text-secondary)] max-w-sm">
                         Your travel agent hasn't sent any quotes for this trip yet. Check back soon!
                     </p>
                 </div>
@@ -431,21 +431,21 @@ const QuoteComparePage: React.FC = () => {
     }
 
     return (
-        <div className="min-h-screen bg-zinc-950 text-gray-200 font-sans selection:bg-emerald-500 selection:text-white">
+        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)] font-sans selection:bg-emerald-500 selection:text-[var(--color-text-primary)]">
 
             {/* ── Page Header ── */}
-            <div className="relative overflow-hidden border-b border-white/5 bg-black/50">
+            <div className="relative overflow-hidden border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-surface-hover)]">
                 <div className="absolute inset-0 bg-gradient-to-br from-emerald-950/20 via-transparent to-blue-950/20" />
                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 text-center">
                     <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }}>
                         <p className="text-xs uppercase tracking-widest text-emerald-400 font-bold mb-3">
                             VoyageGen · Travel Quote Comparison
                         </p>
-                        <h1 className="text-4xl sm:text-5xl font-serif font-bold text-white mb-4">
+                        <h1 className="text-4xl sm:text-5xl font-serif font-bold text-[var(--color-text-primary)] mb-4">
                             Choose Your Perfect Trip to{' '}
                             <span className="text-emerald-400">{requirement.destination}</span>
                         </h1>
-                        <p className="text-gray-400 max-w-xl mx-auto">
+                        <p className="text-[var(--color-text-secondary)] max-w-xl mx-auto">
                             Compare {quotes.length} curated package{quotes.length > 1 ? 's' : ''} and accept the one that's right for you.
                         </p>
                     </motion.div>
@@ -458,24 +458,24 @@ const QuoteComparePage: React.FC = () => {
                         className="flex flex-wrap items-center justify-center gap-3 mt-6"
                     >
                         {requirement.duration && (
-                            <span className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-sm text-gray-300">
+                            <span className="flex items-center gap-1.5 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] px-4 py-2 rounded-full text-sm text-[var(--color-text-secondary)]">
                                 <FaCalendarAlt className="text-emerald-400" />
                                 {requirement.duration} Days
                             </span>
                         )}
                         {requirement.pax && (
-                            <span className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-sm text-gray-300">
+                            <span className="flex items-center gap-1.5 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] px-4 py-2 rounded-full text-sm text-[var(--color-text-secondary)]">
                                 <FaUsers className="text-emerald-400" />
                                 {requirement.pax.adults} Adult{requirement.pax.adults !== 1 ? 's' : ''}
                                 {requirement.pax.children > 0 ? `, ${requirement.pax.children} Child${requirement.pax.children !== 1 ? 'ren' : ''}` : ''}
                             </span>
                         )}
-                        <span className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-sm text-gray-300">
+                        <span className="flex items-center gap-1.5 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] px-4 py-2 rounded-full text-sm text-[var(--color-text-secondary)]">
                             <FaMoneyBillWave className="text-emerald-400" />
                             {quotes.length} Packages
                         </span>
                         {insights.priceRange.min > 0 && (
-                            <span className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-sm text-gray-300">
+                            <span className="flex items-center gap-1.5 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] px-4 py-2 rounded-full text-sm text-[var(--color-text-secondary)]">
                                 <FaTrophy className="text-yellow-400" />
                                 ₹{insights.priceRange.min.toLocaleString('en-IN')} – ₹{insights.priceRange.max.toLocaleString('en-IN')}
                             </span>
@@ -501,7 +501,7 @@ const QuoteComparePage: React.FC = () => {
             {/* ── Comparison Grid ── */}
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
                 {/* Mobile hint */}
-                <p className="text-center text-xs text-gray-600 mb-6 md:hidden">
+                <p className="text-center text-xs text-[var(--color-text-muted)] mb-6 md:hidden">
                     ← Scroll horizontally to compare all packages →
                 </p>
 
@@ -538,25 +538,25 @@ const QuoteComparePage: React.FC = () => {
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mt-10 max-w-xl mx-auto text-center bg-zinc-900 border border-emerald-500/20 rounded-2xl p-8"
+                        className="mt-10 max-w-xl mx-auto text-center bg-[var(--color-bg-surface)] border border-emerald-500/20 rounded-2xl p-8"
                     >
                         <FaCheckCircle className="text-5xl text-emerald-400 mx-auto mb-4" />
-                        <h2 className="text-2xl font-bold text-white mb-2">You're all set!</h2>
-                        <p className="text-gray-400">
+                        <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-2">You're all set!</h2>
+                        <p className="text-[var(--color-text-secondary)]">
                             Your travel agent has been notified. They'll connect with you at{' '}
-                            <span className="text-white font-medium">
+                            <span className="text-[var(--color-text-primary)] font-medium">
                                 {requirement.contactInfo?.name ? `${requirement.contactInfo.name}'s` : 'your'} contact details
                             </span>{' '}
                             to finalize bookings and payment.
                         </p>
-                        <p className="text-gray-600 text-sm mt-4">
+                        <p className="text-[var(--color-text-muted)] text-sm mt-4">
                             All other quotes for this trip have been automatically declined.
                         </p>
                     </motion.div>
                 )}
 
                 {/* ── Footer note ── */}
-                <div className="mt-12 text-center text-gray-600 text-xs">
+                <div className="mt-12 text-center text-[var(--color-text-muted)] text-xs">
                     <p>Prices are indicative and subject to availability. Contact your agent for confirmation.</p>
                     <p className="mt-1">This comparison link is valid for 7 days and is unique to your trip enquiry.</p>
                 </div>

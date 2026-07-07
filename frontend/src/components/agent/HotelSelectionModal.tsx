@@ -170,29 +170,29 @@ const HotelSelectionModal: React.FC<HotelSelectionModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--color-bg-overlay)] backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
-            className="bg-zinc-900 rounded-3xl w-full max-w-5xl max-h-[90vh] overflow-hidden shadow-2xl border border-white/10"
+            className="card-surface shadow-[var(--shadow-modal)] rounded-3xl w-full max-w-5xl max-h-[90vh] overflow-hidden"
             onClick={e => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="sticky top-0 bg-zinc-900/95 backdrop-blur-sm border-b border-white/10 p-6 flex justify-between items-center z-10">
+            <div className="sticky top-0 portal-header border-b p-6 flex justify-between items-center z-10">
               <div>
-                <h2 className="text-2xl font-bold text-white">{partner.companyName}</h2>
-                <p className="text-gray-400 text-sm mt-1">
+                <h2 className="text-2xl font-bold text-[var(--color-text-primary)]">{partner.companyName}</h2>
+                <p className="text-[var(--color-text-muted)] text-sm mt-1">
                   {partner.address?.city} • {partner.type} • {requirement.duration} Days
                 </p>
               </div>
               <button
                 onClick={onClose}
-                className="p-2 hover:bg-white/10 rounded-full transition-colors"
+                className="p-2 hover:bg-[var(--color-bg-glass-hover)] rounded-full transition-colors"
               >
-                <FaTimes className="text-gray-400" />
+                <FaTimes className="text-[var(--color-text-muted)]" />
               </button>
             </div>
 
@@ -202,9 +202,9 @@ const HotelSelectionModal: React.FC<HotelSelectionModalProps> = ({
               {/* Room Selection */}
               <section>
                 <div className="flex items-center gap-2 mb-4">
-                  <FaBed className="text-emerald-400" />
-                  <h3 className="text-lg font-semibold text-white">Select Room Type</h3>
-                  <span className="text-xs text-gray-500 ml-2">(Select one)</span>
+                  <FaBed className="text-[var(--color-accent)]" />
+                  <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">Select Room Type</h3>
+                  <span className="text-xs text-[var(--color-text-secondary)] ml-2">(Select one)</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {partner.roomTypes?.map((room) => (
@@ -213,24 +213,24 @@ const HotelSelectionModal: React.FC<HotelSelectionModalProps> = ({
                       onClick={() => setSelectedRoom(room.name)}
                       className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                         selectedRoom === room.name
-                          ? 'border-emerald-500 bg-emerald-500/10'
-                          : 'border-white/10 bg-white/5 hover:border-white/20'
+                          ? 'border-[var(--color-accent)] bg-[var(--color-accent-bg)]'
+                          : 'border-[var(--color-border)] bg-[var(--color-input-bg)] hover:border-[var(--color-border-strong)]'
                       }`}
                     >
                       <div className="flex justify-between items-start">
-                        <h4 className="font-medium text-white">{room.name}</h4>
+                        <h4 className="font-medium text-[var(--color-text-primary)]">{room.name}</h4>
                         {selectedRoom === room.name && (
-                          <FaCheck className="text-emerald-400" />
+                          <FaCheck className="text-[var(--color-accent)]" />
                         )}
                       </div>
-                      <p className="text-gray-400 text-xs mt-1">
+                      <p className="text-[var(--color-text-muted)] text-xs mt-1">
                         <FaRupeeSign className="inline text-xs" />
                         {room.price.toLocaleString()} / person per night
                       </p>
-                      <p className="text-emerald-400 font-bold mt-1">
+                      <p className="text-[var(--color-accent-light)] font-bold mt-1">
                         Total: <FaRupeeSign className="inline text-sm" />
                         {(room.price * nights * totalPersons).toLocaleString()}
-                        <span className="text-gray-500 text-xs font-normal"> ({nights} nights × {totalPersons} persons)</span>
+                        <span className="text-[var(--color-text-secondary)] text-xs font-normal"> ({nights} nights × {totalPersons} persons)</span>
                       </p>
                     </div>
                   ))}
@@ -241,9 +241,9 @@ const HotelSelectionModal: React.FC<HotelSelectionModalProps> = ({
               {partner.activities?.length > 0 && (
                 <section>
                   <div className="flex items-center gap-2 mb-4">
-                    <FaHiking className="text-blue-400" />
-                    <h3 className="text-lg font-semibold text-white">Select Activities</h3>
-                    <span className="text-xs text-gray-500 ml-2">(Multiple allowed)</span>
+                    <FaHiking className="text-[var(--color-accent-blue-light)]" />
+                    <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">Select Activities</h3>
+                    <span className="text-xs text-[var(--color-text-secondary)] ml-2">(Multiple allowed)</span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {partner.activities.map((activity) => (
@@ -252,30 +252,30 @@ const HotelSelectionModal: React.FC<HotelSelectionModalProps> = ({
                         onClick={() => toggleActivity(activity.name)}
                         className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                           selectedActivities.includes(activity.name)
-                            ? 'border-emerald-500 bg-emerald-500/10'
-                            : 'border-white/10 bg-white/5 hover:border-white/20'
+                            ? 'border-[var(--color-accent)] bg-[var(--color-accent-bg)]'
+                            : 'border-[var(--color-border)] bg-[var(--color-input-bg)] hover:border-[var(--color-border-strong)]'
                         }`}
                       >
                         <div className="flex justify-between items-start">
                           <div>
-                            <h4 className="font-medium text-white">{activity.name}</h4>
-                            <p className="text-gray-400 text-xs mt-1">{activity.duration} • {activity.category}</p>
-                            <p className="text-gray-400 text-xs">
+                            <h4 className="font-medium text-[var(--color-text-primary)]">{activity.name}</h4>
+                            <p className="text-[var(--color-text-muted)] text-xs mt-1">{activity.duration} • {activity.category}</p>
+                            <p className="text-[var(--color-text-muted)] text-xs">
                               <FaRupeeSign className="inline text-xs" />
                               {activity.price.toLocaleString()} / person
                             </p>
                           </div>
                           <div className="text-right">
-                            <p className="text-emerald-400 font-bold">
+                            <p className="text-[var(--color-accent-light)] font-bold">
                               Total: <FaRupeeSign className="inline text-sm" />
                               {(activity.price * totalPersons).toLocaleString()}
                             </p>
                             {selectedActivities.includes(activity.name) && (
-                              <FaCheck className="text-emerald-400 mt-1 ml-auto" />
+                              <FaCheck className="text-[var(--color-accent)] mt-1 ml-auto" />
                             )}
                           </div>
                         </div>
-                        <p className="text-gray-500 text-xs mt-2 line-clamp-2">{activity.description}</p>
+                        <p className="text-[var(--color-text-secondary)] text-xs mt-2 line-clamp-2">{activity.description}</p>
                       </div>
                     ))}
                   </div>
@@ -287,8 +287,8 @@ const HotelSelectionModal: React.FC<HotelSelectionModalProps> = ({
                 <section>
                   <div className="flex items-center gap-2 mb-4">
                     <FaCamera className="text-purple-400" />
-                    <h3 className="text-lg font-semibold text-white">Select Sightseeing</h3>
-                    <span className="text-xs text-gray-500 ml-2">(Multiple allowed)</span>
+                    <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">Select Sightseeing</h3>
+                    <span className="text-xs text-[var(--color-text-secondary)] ml-2">(Multiple allowed)</span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {partner.sightSeeings.map((sight) => (
@@ -297,26 +297,26 @@ const HotelSelectionModal: React.FC<HotelSelectionModalProps> = ({
                         onClick={() => toggleSightseeing(sight.name)}
                         className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                           selectedSightseeings.includes(sight.name)
-                            ? 'border-emerald-500 bg-emerald-500/10'
-                            : 'border-white/10 bg-white/5 hover:border-white/20'
+                            ? 'border-[var(--color-accent)] bg-[var(--color-accent-bg)]'
+                            : 'border-[var(--color-border)] bg-[var(--color-input-bg)] hover:border-[var(--color-border-strong)]'
                         }`}
                       >
                         <div className="flex justify-between items-start">
                           <div>
-                            <h4 className="font-medium text-white">{sight.name}</h4>
-                            <p className="text-gray-500 text-xs mt-1 line-clamp-2">{sight.description}</p>
-                            <p className="text-gray-400 text-xs">
+                            <h4 className="font-medium text-[var(--color-text-primary)]">{sight.name}</h4>
+                            <p className="text-[var(--color-text-secondary)] text-xs mt-1 line-clamp-2">{sight.description}</p>
+                            <p className="text-[var(--color-text-muted)] text-xs">
                               <FaRupeeSign className="inline text-xs" />
                               {(sight.entryFee || 0).toLocaleString()} / person
                             </p>
                           </div>
                           <div className="text-right">
-                            <p className="text-emerald-400 font-bold">
+                            <p className="text-[var(--color-accent-light)] font-bold">
                               Total: <FaRupeeSign className="inline text-sm" />
                               {((sight.entryFee || 0) * totalPersons).toLocaleString()}
                             </p>
                             {selectedSightseeings.includes(sight.name) && (
-                              <FaCheck className="text-emerald-400 mt-1 ml-auto" />
+                              <FaCheck className="text-[var(--color-accent)] mt-1 ml-auto" />
                             )}
                           </div>
                         </div>
@@ -328,36 +328,36 @@ const HotelSelectionModal: React.FC<HotelSelectionModalProps> = ({
             </div>
 
             {/* Footer with Pricing */}
-            <div className="sticky bottom-0 bg-zinc-900/95 backdrop-blur-sm border-t border-white/10 p-6">
+            <div className="sticky bottom-0 portal-header border-b-0 border-t p-6">
               <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                 {/* Pricing Breakdown */}
                 <div className="flex flex-col gap-1 text-sm">
-                  <div className="flex justify-between gap-8 text-gray-400">
+                  <div className="flex justify-between gap-8 text-[var(--color-text-muted)]">
                     <span>Base Price (Room)</span>
-                    <span className="text-white">{formatPrice(pricing.basePrice)}</span>
+                    <span className="text-[var(--color-text-primary)]">{formatPrice(pricing.basePrice)}</span>
                   </div>
                   {pricing.activitiesPrice > 0 && (
-                    <div className="flex justify-between gap-8 text-gray-400">
+                    <div className="flex justify-between gap-8 text-[var(--color-text-muted)]">
                       <span>Activities</span>
-                      <span className="text-white">+ {formatPrice(pricing.activitiesPrice)}</span>
+                      <span className="text-[var(--color-text-primary)]">+ {formatPrice(pricing.activitiesPrice)}</span>
                     </div>
                   )}
                   {pricing.sightseeingPrice > 0 && (
-                    <div className="flex justify-between gap-8 text-gray-400">
+                    <div className="flex justify-between gap-8 text-[var(--color-text-muted)]">
                       <span>Sightseeing</span>
-                      <span className="text-white">+ {formatPrice(pricing.sightseeingPrice)}</span>
+                      <span className="text-[var(--color-text-primary)]">+ {formatPrice(pricing.sightseeingPrice)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between gap-8 pt-2 border-t border-white/10">
-                    <span className={`font-semibold ${pricing.finalPrice > (requirement.budget || Infinity) ? 'text-red-400' : 'text-emerald-400'}`}>
+                  <div className="flex justify-between gap-8 pt-2 border-t border-[var(--color-border)]">
+                    <span className={`font-semibold ${pricing.finalPrice > (requirement.budget || Infinity) ? 'text-[var(--color-status-error-text)]' : 'text-[var(--color-accent-light)]'}`}>
                       Final Price (incl. 10% margin)
                     </span>
-                    <span className={`font-bold text-lg ${pricing.finalPrice > (requirement.budget || Infinity) ? 'text-red-400' : 'text-emerald-400'}`}>
+                    <span className={`font-bold text-lg ${pricing.finalPrice > (requirement.budget || Infinity) ? 'text-[var(--color-status-error-text)]' : 'text-[var(--color-accent-light)]'}`}>
                       {formatPrice(pricing.finalPrice)}
                     </span>
                   </div>
                   {requirement.budget > 0 && (
-                    <div className="flex justify-between gap-8 text-gray-500 text-xs mt-1">
+                    <div className="flex justify-between gap-8 text-[var(--color-text-secondary)] text-xs mt-1">
                       <span>Your Budget</span>
                       <span>{formatPrice(requirement.budget)}</span>
                     </div>
@@ -368,7 +368,7 @@ const HotelSelectionModal: React.FC<HotelSelectionModalProps> = ({
                 <button
                   onClick={handleGenerate}
                   disabled={!selectedRoom || isGenerating}
-                  className="w-full md:w-auto bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold px-8 py-4 rounded-xl hover:shadow-lg hover:shadow-emerald-500/25 hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:shadow-none flex items-center justify-center gap-2"
+                  className="w-full md:w-auto bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-dark)] text-white font-bold px-8 py-4 rounded-xl hover:shadow-lg hover:shadow-[var(--color-accent-glow)] hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:shadow-none flex items-center justify-center gap-2"
                 >
                   {isGenerating ? (
                     <>

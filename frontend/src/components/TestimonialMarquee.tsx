@@ -12,9 +12,9 @@ const testimonials = [
 
 const TestimonialMarquee: React.FC = () => {
     return (
-        <section className="py-24 bg-black overflow-hidden border-t border-white/10">
+        <section className="py-24 bg-[var(--color-bg-base)] overflow-hidden border-t border-[var(--color-border)]">
             <div className="container mx-auto px-6 mb-12 text-center">
-                <h2 className="text-4xl font-bold text-white mb-4">Trusted by Visionaries</h2>
+                <h2 className="text-4xl font-bold text-[var(--color-text-primary)] mb-4">Trusted by Visionaries</h2>
             </div>
 
             <div className="flex relative overflow-hidden group">
@@ -22,17 +22,17 @@ const TestimonialMarquee: React.FC = () => {
                     {[...testimonials, ...testimonials, ...testimonials].map((item, index) => (
                         <div
                             key={index}
-                            className="w-[400px] bg-zinc-900/50 border border-white/10 p-8 rounded-2xl flex-shrink-0 hover:bg-zinc-800/50 transition-colors"
+                            className="w-[400px] bg-[var(--color-bg-surface-2)]/50 border border-[var(--color-border)] p-8 rounded-2xl flex-shrink-0 hover:bg-[var(--color-bg-surface-2)]/50 transition-colors"
                         >
                             <div className="flex gap-1 text-yellow-400 mb-4 text-sm">
                                 {[...Array(5)].map((_, i) => <FaStar key={i} />)}
                             </div>
-                            <p className="text-gray-300 text-lg mb-6 whitespace-normal leading-relaxed">"{item.text}"</p>
+                            <p className="text-[var(--color-text-secondary)] text-lg mb-6 whitespace-normal leading-relaxed">"{item.text}"</p>
                             <div className="flex items-center gap-4">
                                 <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-full" />
                                 <div>
-                                    <h4 className="font-bold text-white">{item.name}</h4>
-                                    <span className="text-sm text-gray-500">{item.role}</span>
+                                    <h4 className="font-bold text-[var(--color-text-primary)]">{item.name}</h4>
+                                    <span className="text-sm text-[var(--color-text-muted)]">{item.role}</span>
                                 </div>
                             </div>
                         </div>

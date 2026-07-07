@@ -15,7 +15,7 @@ import Footer from '../components/Footer';
 
 const LandingPage: React.FC = () => {
     return (
-        <div className="bg-black min-h-screen text-white font-sans overflow-x-hidden">
+        <div className="bg-[var(--color-bg-base)] min-h-screen text-[var(--color-text-primary)] font-sans overflow-x-hidden">
             <Header />
             <main>
                 <div id="home"><Hero /></div>

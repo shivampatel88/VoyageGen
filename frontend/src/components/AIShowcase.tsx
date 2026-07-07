@@ -31,15 +31,15 @@ const AIShowcase: React.FC = () => {
     }, []);
 
     return (
-        <section ref={containerRef} className="py-32 relative bg-black overflow-hidden border-t border-white/10">
+        <section ref={containerRef} className="py-32 relative bg-[var(--color-bg-base)] overflow-hidden border-t border-[var(--color-border)]">
             <div className="absolute inset-0 noise-bg" />
             
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 <div className="grid lg:grid-cols-2 gap-16 items-center">
                     
                     {/* Left Side: The "Terminal" */}
-                    <div className="glass-panel rounded-2xl overflow-hidden shadow-[0_30px_60px_rgba(16,185,129,0.1)] border-white/20">
-                        <div className="bg-white/5 border-b border-white/10 px-4 py-3 flex gap-2 items-center">
+                    <div className="glass-panel rounded-2xl overflow-hidden shadow-[0_30px_60px_rgba(16,185,129,0.1)] border-[var(--color-border-strong)]">
+                        <div className="bg-white/5 border-b border-[var(--color-border)] px-4 py-3 flex gap-2 items-center">
                             <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
                             <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
                             <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
@@ -53,8 +53,8 @@ const AIShowcase: React.FC = () => {
                                 Model: Gemini Pro | Vectors: Active | WebSearch: Disabled
                             </div>
                             <div className="mb-4">
-                                <span className="text-white">Query input: </span>
-                                <span className="text-white font-bold">"{typedText}"<span className="animate-pulse">_</span></span>
+                                <span className="text-[var(--color-text-primary)]">Query input: </span>
+                                <span className="text-[var(--color-text-primary)] font-bold">"{typedText}"<span className="animate-pulse">_</span></span>
                             </div>
 
                             {typingDone && (
@@ -63,12 +63,12 @@ const AIShowcase: React.FC = () => {
                                     <div className="text-emerald-400 mb-4">[OK] Vector match found (score: 0.982)</div>
                                     
                                     <div className="space-y-3">
-                                        <div className="bg-white/5 border border-white/10 rounded-lg p-3 flex justify-between items-center opacity-0 animate-[slideUp_0.5s_ease-out_forwards_0.2s]">
-                                            <span className="text-white font-semibold">Soneva Jani, Maldives</span>
+                                        <div className="bg-white/5 border border-[var(--color-border)] rounded-lg p-3 flex justify-between items-center opacity-0 animate-[slideUp_0.5s_ease-out_forwards_0.2s]">
+                                            <span className="text-[var(--color-text-primary)] font-semibold">Soneva Jani, Maldives</span>
                                             <span className="px-2 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-md">98% Match</span>
                                         </div>
-                                        <div className="bg-white/5 border border-white/10 rounded-lg p-3 flex justify-between items-center opacity-0 animate-[slideUp_0.5s_ease-out_forwards_0.4s]">
-                                            <span className="text-white font-semibold">Gili Lankanfushi</span>
+                                        <div className="bg-white/5 border border-[var(--color-border)] rounded-lg p-3 flex justify-between items-center opacity-0 animate-[slideUp_0.5s_ease-out_forwards_0.4s]">
+                                            <span className="text-[var(--color-text-primary)] font-semibold">Gili Lankanfushi</span>
                                             <span className="px-2 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-md">92% Match</span>
                                         </div>
                                     </div>
@@ -86,7 +86,7 @@ const AIShowcase: React.FC = () => {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 mb-6">
                             <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Semantic Intelligence</span>
                         </div>
-                        <h2 className="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
+                        <h2 className="text-4xl md:text-5xl font-black text-[var(--color-text-primary)] mb-6 leading-tight">
                             We don't do keywords. <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500">We understand intent.</span>
                         </h2>

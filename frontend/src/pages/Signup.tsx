@@ -82,8 +82,8 @@ const Signup: React.FC = () => {
     const content = signupContent[formData.role];
 
     return (
-        <div className="min-h-screen bg-black flex">
-            <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-zinc-900 items-center justify-center">
+        <div className="min-h-screen bg-[var(--color-bg-base)] flex">
+            <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-[var(--color-bg-surface-2)] items-center justify-center">
                 <div className="absolute inset-0 z-0">
                     <img
                         src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2035&auto=format&fit=crop"
@@ -99,11 +99,11 @@ const Signup: React.FC = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <div className="flex items-center justify-center gap-3 text-4xl font-bold tracking-tighter text-white mb-6">
+                        <div className="flex items-center justify-center gap-3 text-4xl font-bold tracking-tighter text-[var(--color-text-primary)] mb-6">
                             <FaPlaneDeparture className="text-emerald-400" />
                             <span>VoyageGen</span>
                         </div>
-                        <p className="text-xl text-gray-300 max-w-md mx-auto font-serif italic">
+                        <p className="text-xl text-[var(--color-text-secondary)] max-w-md mx-auto font-serif italic">
                             "Adventure awaits those who dare to explore."
                         </p>
                     </motion.div>
@@ -123,7 +123,7 @@ const Signup: React.FC = () => {
                     className="w-full max-w-md z-10"
                 >
                     <div className="mb-10">
-                        <div className="mb-6 inline-flex rounded-full border border-white/10 bg-white/5 p-1">
+                        <div className="mb-6 inline-flex rounded-full border border-[var(--color-border)] bg-white/5 p-1">
                             {(['USER', 'PARTNER', 'AGENT'] as SignupRole[]).map((role) => (
                                 <button
                                     key={role}
@@ -131,16 +131,16 @@ const Signup: React.FC = () => {
                                     onClick={() => handleRoleChange(role)}
                                     className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
                                         formData.role === role
-                                            ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20'
-                                            : 'text-white/60 hover:text-white'
+                                            ? 'bg-emerald-500 text-[var(--color-text-primary)] shadow-lg shadow-emerald-500/20'
+                                            : 'text-white/60 hover:text-[var(--color-text-primary)]'
                                     }`}
                                 >
                                     {role === 'USER' ? 'Traveler' : role === 'PARTNER' ? 'Partner' : 'Agent'}
                                 </button>
                             ))}
                         </div>
-                        <h2 className="text-4xl font-bold text-white mb-2">{content.title}</h2>
-                        <p className="text-gray-400">{content.subtitle}</p>
+                        <h2 className="text-4xl font-bold text-[var(--color-text-primary)] mb-2">{content.title}</h2>
+                        <p className="text-[var(--color-text-secondary)]">{content.subtitle}</p>
                     </div>
 
                     {error && (
@@ -156,15 +156,15 @@ const Signup: React.FC = () => {
 
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-gray-300 ml-1">Full Name</label>
+                            <label className="text-sm font-medium text-[var(--color-text-secondary)] ml-1">Full Name</label>
                             <div className="relative group">
-                                <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-emerald-400 transition-colors" />
+                                <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] group-focus-within:text-emerald-400 transition-colors" />
                                 <input
                                     type="text"
                                     name="name"
                                     value={formData.name}
                                     onChange={handleChange}
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:border-emerald-500 focus:bg-white/10 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
+                                    className="w-full bg-white/5 border border-[var(--color-border)] rounded-xl py-4 pl-12 pr-4 text-[var(--color-text-primary)] placeholder-gray-500 focus:border-emerald-500 focus:bg-white/10 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
                                     placeholder="John Doe"
                                     required
                                 />
@@ -172,15 +172,15 @@ const Signup: React.FC = () => {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-gray-300 ml-1">Email Address</label>
+                            <label className="text-sm font-medium text-[var(--color-text-secondary)] ml-1">Email Address</label>
                             <div className="relative group">
-                                <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-emerald-400 transition-colors" />
+                                <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] group-focus-within:text-emerald-400 transition-colors" />
                                 <input
                                     type="email"
                                     name="email"
                                     value={formData.email}
                                     onChange={handleChange}
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:border-emerald-500 focus:bg-white/10 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
+                                    className="w-full bg-white/5 border border-[var(--color-border)] rounded-xl py-4 pl-12 pr-4 text-[var(--color-text-primary)] placeholder-gray-500 focus:border-emerald-500 focus:bg-white/10 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
                                     placeholder="name@example.com"
                                     required
                                 />
@@ -188,15 +188,15 @@ const Signup: React.FC = () => {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-gray-300 ml-1">Password</label>
+                            <label className="text-sm font-medium text-[var(--color-text-secondary)] ml-1">Password</label>
                             <div className="relative group">
-                                <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-emerald-400 transition-colors" />
+                                <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] group-focus-within:text-emerald-400 transition-colors" />
                                 <input
                                     type="password"
                                     name="password"
                                     value={formData.password}
                                     onChange={handleChange}
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:border-emerald-500 focus:bg-white/10 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
+                                    className="w-full bg-white/5 border border-[var(--color-border)] rounded-xl py-4 pl-12 pr-4 text-[var(--color-text-primary)] placeholder-gray-500 focus:border-emerald-500 focus:bg-white/10 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
                                     placeholder="••••••••"
                                     required
                                 />
@@ -206,15 +206,15 @@ const Signup: React.FC = () => {
                         {formData.role === 'PARTNER' && (
                             <>
                                 <div className="space-y-2">
-                                    <label className="text-sm font-medium text-gray-300 ml-1">Company Name</label>
+                                    <label className="text-sm font-medium text-[var(--color-text-secondary)] ml-1">Company Name</label>
                                     <div className="relative group">
-                                        <FaBuilding className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-emerald-400 transition-colors" />
+                                        <FaBuilding className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] group-focus-within:text-emerald-400 transition-colors" />
                                         <input
                                             type="text"
                                             name="companyName"
                                             value={formData.companyName}
                                             onChange={handleChange}
-                                            className="w-full bg-white/5 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:border-emerald-500 focus:bg-white/10 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
+                                            className="w-full bg-white/5 border border-[var(--color-border)] rounded-xl py-4 pl-12 pr-4 text-[var(--color-text-primary)] placeholder-gray-500 focus:border-emerald-500 focus:bg-white/10 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
                                             placeholder="ABC Tours & Travels"
                                         />
                                     </div>
@@ -224,13 +224,13 @@ const Signup: React.FC = () => {
 
                         <button
                             type="submit"
-                            className="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold py-4 rounded-xl hover:from-emerald-400 hover:to-emerald-500 transform hover:scale-[1.02] transition-all shadow-lg shadow-emerald-500/20"
+                            className="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-[var(--color-text-primary)] font-bold py-4 rounded-xl hover:from-emerald-400 hover:to-emerald-500 transform hover:scale-[1.02] transition-all shadow-lg shadow-emerald-500/20"
                         >
                             Create Account
                         </button>
                     </form>
 
-                    <div className="mt-8 text-center text-gray-500">
+                    <div className="mt-8 text-center text-[var(--color-text-muted)]">
                         Already have an account?{' '}
                         <Link
                             to={formData.role === 'USER' ? '/login' : `/login?role=${formData.role}`}

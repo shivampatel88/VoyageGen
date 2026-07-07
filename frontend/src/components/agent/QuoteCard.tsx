@@ -59,7 +59,7 @@ const QuoteCard: React.FC<QuoteCardProps> = ({
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-blue-500/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             
             {/* Main card with glassmorphism */}
-            <div className="relative bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/50 rounded-3xl p-6 hover:border-emerald-500/30 transition-all duration-300 shadow-2xl hover:shadow-emerald-500/10">
+            <div className="relative bg-[var(--color-bg-surface-2)]/60 backdrop-blur-xl border border-zinc-800/50 rounded-3xl p-6 hover:border-emerald-500/30 transition-all duration-300 shadow-2xl hover:shadow-emerald-500/10">
                 
                 {/* Subtle top accent line */}
                 <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -68,17 +68,17 @@ const QuoteCard: React.FC<QuoteCardProps> = ({
                 <div className="flex justify-between items-start mb-6">
                     <div className="space-y-2">
                         <div className="flex items-center gap-3">
-                            <span className="text-[10px] font-mono tracking-widest text-zinc-600 uppercase bg-zinc-800/50 px-2 py-1 rounded-lg">
+                            <span className="text-[10px] font-mono tracking-widest text-zinc-600 uppercase bg-[var(--color-bg-surface-2)]/50 px-2 py-1 rounded-lg">
                                 #{quote._id.slice(-6)}
                             </span>
                             <span className={`px-3 py-1 text-[9px] rounded-full font-bold tracking-wider uppercase border ${getStatusTheme(quote.status)}`}>
                                 {quote.status.replace(/_/g, ' ')}
                             </span>
-                            <span className="text-[10px] text-zinc-500 font-medium bg-zinc-800/30 px-2 py-1 rounded-lg">
+                            <span className="text-[10px] text-zinc-500 font-medium bg-[var(--color-bg-surface-2)]/30 px-2 py-1 rounded-lg">
                                 Created {new Date(quote.createdAt).toLocaleDateString()}
                             </span>
                         </div>
-                        <h3 className="text-xl font-bold text-zinc-100 group-hover:text-white transition-colors tracking-tight">
+                        <h3 className="text-xl font-bold text-zinc-100 group-hover:text-[var(--color-text-primary)] transition-colors tracking-tight">
                             {quote.requirementId?.contactInfo?.name || quote.title || 'Anonymous Traveler'}
                         </h3>
                     </div>
@@ -97,19 +97,19 @@ const QuoteCard: React.FC<QuoteCardProps> = ({
             {/* Main Details Row */}
                 <div className="flex items-center justify-between py-4 border-y border-zinc-700/30">
                     <div className="flex items-center gap-6 text-sm text-zinc-300">
-                        <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-xl">
+                        <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-xl">
                             <FaMapMarkerAlt className="text-emerald-500/80 text-xs" />
                             <span className="font-medium">{quote.requirementId?.destination || quote.destination || 'Not specified'}</span>
                         </div>
-                        <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-xl">
+                        <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-xl">
                             <FaCalendarAlt className="text-emerald-500/80 text-xs" />
                             <span className="font-medium">{quote.requirementId?.duration || quote.duration || 0} Days</span>
                         </div>
-                        <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-xl">
+                        <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-xl">
                             <FaHotel className="text-emerald-500/80 text-xs" />
                             <span className="font-medium">{quote.sections?.hotels?.length || 0} Hotels</span>
                         </div>
-                        <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-xl">
+                        <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-xl">
                             <FaWalking className="text-emerald-500/80 text-xs" />
                             <span className="font-medium">{quote.sections?.activities?.length || 0} Activities</span>
                         </div>
@@ -134,14 +134,14 @@ const QuoteCard: React.FC<QuoteCardProps> = ({
                         View Full Details
                     </button>
                     
-                    <button onClick={() => onDownload(quote)} className="p-3 rounded-xl bg-zinc-800/50 hover:bg-zinc-700/50 text-zinc-300 transition-all duration-300 border border-zinc-700/30 hover:border-zinc-600/50">
+                    <button onClick={() => onDownload(quote)} className="p-3 rounded-xl bg-[var(--color-bg-surface-2)]/50 hover:bg-zinc-700/50 text-zinc-300 transition-all duration-300 border border-zinc-700/30 hover:border-zinc-600/50">
                         <FaDownload />
                     </button>
 
                     <div className="relative">
                         <button 
                             onClick={() => setShareDropdown(shareDropdown === quote._id ? null : quote._id)}
-                            className={`p-3 rounded-xl transition-all duration-300 border ${shareDropdown === quote._id ? 'bg-blue-500/20 border-blue-500/50 text-blue-400' : 'bg-zinc-800/50 border-zinc-700/30 text-zinc-300 hover:bg-zinc-700/50 hover:border-zinc-600/50'}`}
+                            className={`p-3 rounded-xl transition-all duration-300 border ${shareDropdown === quote._id ? 'bg-blue-500/20 border-blue-500/50 text-blue-400' : 'bg-[var(--color-bg-surface-2)]/50 border-zinc-700/30 text-zinc-300 hover:bg-zinc-700/50 hover:border-zinc-600/50'}`}
                         >
                             <FaShareAlt />
                         </button>
@@ -152,7 +152,7 @@ const QuoteCard: React.FC<QuoteCardProps> = ({
                                     initial={{ opacity: 0, scale: 0.9, y: 10 }}
                                     animate={{ opacity: 1, scale: 1, y: 0 }}
                                     exit={{ opacity: 0, scale: 0.9, y: 10 }}
-                                    className="absolute right-0 bottom-full mb-3 bg-zinc-800 border border-zinc-700/50 rounded-2xl shadow-2xl overflow-hidden z-20 min-w-40 backdrop-blur-xl"
+                                    className="absolute right-0 bottom-full mb-3 bg-[var(--color-bg-surface-2)] border border-zinc-700/50 rounded-2xl shadow-2xl overflow-hidden z-20 min-w-40 backdrop-blur-xl"
                                 >
                                     {[
                                         { id: 'email', icon: <FaEnvelope />, label: 'Email', color: 'hover:text-blue-400' },

@@ -1,15 +1,145 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
 
+/* ============================================================
+   VOYAGEGEN DESIGN TOKENS
+   Dark = default (root), Light = [data-theme="light"]
+   ============================================================ */
+
+:root {
+  /* ── BACKGROUNDS ── */
+  --color-bg-base:        #050508;   /* deep galaxy space background */
+  --color-bg-surface:     #0b0d14;   /* elevated surfaces (cards, panels) */
+  --color-bg-surface-2:   #121520;   /* zinc-900 equivalent */
+  --color-bg-surface-3:   #181c2b;   /* zinc-800-ish, form fields */
+  --color-bg-overlay:     rgba(0,0,0,0.80);  /* modal backdrop */
+  --color-bg-glass:       rgba(255,255,255,0.04);  /* glassmorphism fill */
+  --color-bg-glass-hover: rgba(255,255,255,0.08);
+
+  --color-aurora-1:       rgba(20,8,40,1);     /* deep nebula purple */
+  --color-aurora-2:       rgba(6,12,30,1);     /* deep space blue */
+  --color-vignette:       rgba(0,0,0,0.9);     /* outer space edge */
+
+  /* ── BORDERS ── */
+  --color-border:         rgba(255,255,255,0.08);
+  --color-border-subtle:  rgba(255,255,255,0.05);
+  --color-border-strong:  rgba(255,255,255,0.15);
+
+  /* ── TEXT ── */
+  --color-text-primary:   #f0f0f5;
+  --color-text-secondary: #9898aa;
+  --color-text-muted:     #5a5a72;
+  --color-text-inverse:   #000000;
+
+  /* ── ACCENT: Emerald (agent/partner/landing) ── */
+  --color-accent:         #10b981;   /* emerald-500 */
+  --color-accent-light:   #34d399;   /* emerald-400 */
+  --color-accent-dark:    #059669;   /* emerald-600 */
+  --color-accent-bg:      rgba(16,185,129,0.10);
+  --color-accent-border:  rgba(16,185,129,0.20);
+  --color-accent-glow:    rgba(16,185,129,0.40);
+
+  /* ── ACCENT: Blue (traveler role) ── */
+  --color-accent-blue:        #3b82f6;
+  --color-accent-blue-light:  #60a5fa;
+  --color-accent-blue-bg:     rgba(59,130,246,0.10);
+  --color-accent-blue-border: rgba(59,130,246,0.20);
+
+  /* ── STATUS COLORS ── */
+  --color-status-success:  rgba(16,185,129,0.20);
+  --color-status-success-text: #34d399;
+  --color-status-error:    rgba(239,68,68,0.15);
+  --color-status-error-text:   #f87171;
+  --color-status-warning:  rgba(234,179,8,0.15);
+  --color-status-warning-text: #facc15;
+  --color-status-info:     rgba(59,130,246,0.15);
+  --color-status-info-text:    #93c5fd;
+
+  /* ── SHADOWS ── */
+  --shadow-card:    0 8px 32px rgba(0,0,0,0.40);
+  --shadow-modal:   0 24px 64px rgba(0,0,0,0.70);
+  --shadow-glow:    0 0 40px var(--color-accent-glow);
+
+  /* ── SCROLLBAR ── */
+  --scrollbar-track:  #18181b;
+  --scrollbar-thumb:  #10b981;
+
+  /* ── INPUTS ── */
+  --color-input-bg:     rgba(255,255,255,0.05);
+  --color-input-border: rgba(255,255,255,0.10);
+  --color-input-focus:  var(--color-accent);
+
+  /* ── TRANSITION ── */
+  --theme-transition: background-color 300ms ease, color 300ms ease,
+                      border-color 300ms ease, box-shadow 300ms ease;
+}
+
+/* ============================================================
+   LIGHT THEME OVERRIDES
+   ============================================================ */
+[data-theme="light"] {
+  --color-bg-base:        #f5f4f2;
+  --color-bg-surface:     #ffffff;
+  --color-bg-surface-2:   #f0eeeb;
+  --color-bg-surface-3:   #f0eeeb;
+  --color-bg-overlay:     rgba(0,0,0,0.50);
+  --color-bg-glass:       rgba(0,0,0,0.03);
+  --color-bg-glass-hover: rgba(0,0,0,0.06);
+
+  --color-aurora-1:       #d1fae5;
+  --color-aurora-2:       #e0f2fe;
+  --color-vignette:       rgba(255,255,255,0.7);
+
+  --color-border:         rgba(0,0,0,0.08);
+  --color-border-subtle:  rgba(0,0,0,0.04);
+  --color-border-strong:  rgba(0,0,0,0.15);
+
+  --color-text-primary:   #1a1a2e;
+  --color-text-secondary: #5a5a72;
+  --color-text-muted:     #9898aa;
+  --color-text-inverse:   #ffffff;
+
+  --color-status-error:    rgba(239,68,68,0.10);
+  --color-status-warning:  rgba(234,179,8,0.10);
+  --color-status-info:     rgba(59,130,246,0.10);
+
+  --shadow-card:   0 2px 16px rgba(0,0,0,0.10);
+  --shadow-modal:  0 8px 48px rgba(0,0,0,0.20);
+
+  --scrollbar-track: #e8e5df;
+  --scrollbar-thumb: var(--color-accent);
+
+  --color-input-bg:     rgba(0,0,0,0.04);
+  --color-input-border: rgba(0,0,0,0.12);
+}
+
+[data-theme="light"] .noise-bg {
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+/* Compatibility shim for PartnerHotelModal */
+[data-theme="light"] .bg-gray-900 { background-color: var(--color-bg-surface) !important; }
+[data-theme="light"] .bg-gray-800 { background-color: var(--color-bg-surface-3) !important; }
+[data-theme="light"] .bg-gray-700 { background-color: var(--color-bg-surface-2) !important; }
+[data-theme="light"] .text-gray-300 { color: var(--color-text-secondary) !important; }
+[data-theme="light"] .text-gray-400 { color: var(--color-text-muted) !important; }
+[data-theme="light"] .border-gray-700, [data-theme="light"] .border-gray-800 { border-color: var(--color-border) !important; }
+
 @layer base {
+  *, *::before, *::after {
+    transition: var(--theme-transition);
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', sans-serif;
-    /* Optional: hide scrollbar natively if using Lenis exclusively, although scroll-behavior smooth is good */
   }
 
   body {
-    @apply antialiased text-slate-100 bg-black;
+    @apply antialiased;
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
     overflow-x: hidden; /* Prevent horizontal scroll on parallax layers */
   }
 
@@ -19,26 +149,94 @@
 }
 
 @layer utilities {
+  .no-theme-transition {
+    transition: none !important;
+  }
+
   .text-balance {
     text-wrap: balance;
+  }
+  
+  /* App root */
+  .app-root {
+    min-height: 100vh;
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+  }
+
+  /* Surface cards */
+  .card-surface {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-surface-2 {
+    background: var(--color-bg-surface-2);
+    border: 1px solid var(--color-border);
+  }
+
+  /* Form inputs */
+  .form-input {
+    background: var(--color-input-bg);
+    border: 1px solid var(--color-input-border);
+    color: var(--color-text-primary);
+    outline: none;
+    transition: var(--theme-transition), box-shadow 200ms ease;
+  }
+  .form-input::placeholder { color: var(--color-text-muted); }
+  .form-input:focus {
+    border-color: var(--color-input-focus);
+    box-shadow: 0 0 0 1px var(--color-input-focus);
+  }
+
+  /* Status badges */
+  .status-error { background: var(--color-status-error); color: var(--color-status-error-text); border: 1px solid currentColor; }
+  .status-success { background: var(--color-status-success); color: var(--color-status-success-text); border: 1px solid currentColor; }
+  .status-warning { background: var(--color-status-warning); color: var(--color-status-warning-text); border: 1px solid currentColor; }
+  .status-info { background: var(--color-status-info); color: var(--color-status-info-text); border: 1px solid currentColor; }
+
+  /* Tags/pills */
+  .tag {
+    background: var(--color-bg-surface-3);
+    color: var(--color-text-secondary);
+    border-radius: 9999px;
+  }
+
+  /* Portal/glass headers */
+  .portal-header {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: color-mix(in srgb, var(--color-bg-base) 60%, transparent);
+    border-bottom: 1px solid var(--color-border);
   }
 
   /* Glassmorphism System */
   .glass {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+    background: var(--color-bg-glass);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--color-border);
   }
 
   .glass-panel {
-    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+    background: color-mix(in srgb, var(--color-bg-surface) 40%, transparent);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
   }
 
   .glass-hover {
-    @apply hover:bg-white/10 hover:border-white/20 hover:shadow-[0_8px_32px_0_rgba(16,185,129,0.15)] transition-all duration-500;
+    transition: all 500ms;
+  }
+  .glass-hover:hover {
+    background: var(--color-bg-glass-hover);
+    border-color: var(--color-border-strong);
+    box-shadow: 0 8px 32px 0 var(--color-accent-bg);
   }
 
   /* Glow Effects */
   .glow-text {
-    text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    text-shadow: 0 0 20px var(--color-accent-glow);
   }
 
   .glow-border {
@@ -49,7 +247,7 @@
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    background: linear-gradient(45deg, transparent, rgba(16, 185, 129, 0.4), transparent);
+    background: linear-gradient(45deg, transparent, var(--color-accent-glow), transparent);
     z-index: -1;
     opacity: 0;
     transition: opacity 0.5s ease;
@@ -62,9 +260,9 @@
   .shimmer-text {
     background: linear-gradient(
       90deg,
-      #ffffff 0%,
-      #10b981 50%,
-      #ffffff 100%
+      var(--color-text-primary) 0%,
+      var(--color-accent) 50%,
+      var(--color-text-primary) 100%
     );
     background-size: 200% auto;
     color: transparent;
@@ -86,21 +284,100 @@
     will-change: transform;
   }
 
-  /* Noise Overlay */
+  /* Premium Grained Noise Overlay */
   .noise-bg {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
     pointer-events: none;
     z-index: 50;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+  
+  /* ── Theme Toggle Pill ── */
+  .theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 52px;
+    height: 28px;
+    border-radius: 9999px;
+    background: var(--color-bg-surface-2);
+    border: 1px solid var(--color-border-strong);
+    cursor: pointer;
+    padding: 0 4px;
+    outline: none;
+    transition: background 300ms ease, border-color 300ms ease,
+                box-shadow 300ms ease;
+  }
+
+  .theme-toggle:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-accent);
+  }
+
+  .theme-toggle__thumb {
+    position: absolute;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 300ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  [data-theme="light"] .theme-toggle__thumb {
+    transform: translateX(22px);
+    background: var(--color-accent);
+  }
+
+  .theme-toggle__icon {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    transition: opacity 300ms ease, transform 300ms ease;
+  }
+
+  .theme-toggle__icon--sun {
+    right: 7px;
+    color: #f59e0b;  /* amber */
+    opacity: 0;
+    transform: rotate(-30deg);
+  }
+
+  .theme-toggle__icon--moon {
+    right: 7px;
+    color: rgba(255,255,255,0.7);
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  [data-theme="light"] .theme-toggle__icon--sun {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  [data-theme="light"] .theme-toggle__icon--moon {
+    opacity: 0;
+    transform: rotate(30deg);
   }
 }
 
 @theme {
+  --color-vg-base: var(--color-bg-base);
+  --color-vg-surface: var(--color-bg-surface);
+  --color-vg-surface-2: var(--color-bg-surface-2);
+  --color-vg-text: var(--color-text-primary);
+  --color-vg-muted: var(--color-text-muted);
+  --color-vg-accent: var(--color-accent);
+  
   --animate-marquee: marquee 40s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-fast: float 3s ease-in-out infinite;
@@ -136,7 +413,7 @@
 /* Custom Scrollbar Styles */
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: #10b981 #18181b;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 .scrollbar-thin::-webkit-scrollbar {
@@ -145,17 +422,17 @@
 }
 
 .scrollbar-thin::-webkit-scrollbar-track {
-  background: #18181b;
+  background: var(--scrollbar-track);
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: #10b981;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
   transition: background 0.3s ease;
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: #059669;
+  background: var(--color-accent-dark);
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -171,7 +448,7 @@
 
 /* Custom Aurora Background Class */
 .aurora-bg {
-  background: linear-gradient(120deg, rgba(0,0,0,1) 0%, rgba(6,39,26,1) 40%, rgba(4,22,28,1) 60%, rgba(0,0,0,1) 100%);
+  background: linear-gradient(120deg, var(--color-bg-base) 0%, var(--color-aurora-1) 40%, var(--color-aurora-2) 60%, var(--color-bg-base) 100%);
   background-size: 200% 200%;
   animation: var(--animate-aurora);
 }

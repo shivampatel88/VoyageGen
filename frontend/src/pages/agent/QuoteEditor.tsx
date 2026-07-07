@@ -231,7 +231,7 @@ const QuoteEditor: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center">
+            <div className="min-h-screen bg-[var(--color-bg-base)] flex items-center justify-center">
                 <FaSpinner className="animate-spin text-4xl text-emerald-400" />
             </div>
         );
@@ -240,7 +240,7 @@ const QuoteEditor: React.FC = () => {
     if (!quote) return <div>Quote not found</div>;
 
     return (
-        <div className="min-h-screen bg-black text-white font-sans selection:bg-emerald-500 selection:text-white">
+        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)] font-sans selection:bg-emerald-500 selection:text-[var(--color-text-primary)]">
 
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -248,15 +248,15 @@ const QuoteEditor: React.FC = () => {
                     <div>
                         <button
                             onClick={() => navigate('/agent/quotes')}
-                            className="flex items-center gap-2 text-gray-400 hover:text-white mb-4 transition-colors no-print"
+                            className="flex items-center gap-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] mb-4 transition-colors no-print"
                         >
                             <FaArrowLeft /> Back to Quotes
                         </button>
                         <h1 className="text-4xl font-serif font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent mb-2">
                             Edit Quote
                         </h1>
-                        <div className="flex items-center gap-4 text-sm text-gray-400">
-                            <span className="bg-zinc-800 px-3 py-1 rounded-full border border-white/10">#{quote._id.slice(-6)}</span>
+                        <div className="flex items-center gap-4 text-sm text-[var(--color-text-secondary)]">
+                            <span className="bg-[var(--color-bg-surface-2)] px-3 py-1 rounded-full border border-[var(--color-border)]">#{quote._id.slice(-6)}</span>
                             <span className="flex items-center gap-2"><FaMapMarkerAlt className="text-emerald-400" /> {quote.requirementId?.destination}</span>
                             <span className="flex items-center gap-2"><FaCalendarAlt className="text-emerald-400" /> {quote.requirementId?.duration} Days</span>
                         </div>
@@ -264,7 +264,7 @@ const QuoteEditor: React.FC = () => {
 
                     <div className="flex flex-col items-end gap-3">
                         <div className="text-right">
-                            <p className="text-gray-400 text-sm uppercase tracking-wider">Prepared For</p>
+                            <p className="text-[var(--color-text-secondary)] text-sm uppercase tracking-wider">Prepared For</p>
                             <h2 className="text-2xl font-bold text-emerald-400 flex items-center gap-2 justify-end">
                                 <FaUser className="text-lg" />
                                 {quote.requirementId?.contactInfo?.name || 'Valued Traveler'}
@@ -275,7 +275,7 @@ const QuoteEditor: React.FC = () => {
                             <button
                                 onClick={handleGenerateItinerary}
                                 disabled={generatingItinerary}
-                                className="bg-purple-600 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-purple-500 transition-all shadow-lg shadow-purple-500/20 flex items-center gap-2 disabled:opacity-50"
+                                className="bg-purple-600 text-[var(--color-text-primary)] px-5 py-2.5 rounded-xl font-bold hover:bg-purple-500 transition-all shadow-lg shadow-purple-500/20 flex items-center gap-2 disabled:opacity-50"
                             >
                                 {generatingItinerary ? <FaSpinner className="animate-spin" /> : <FaMap />}
                                 {itinerary.length > 0 ? 'Regenerate Plan' : 'AI Itinerary'}
@@ -285,7 +285,7 @@ const QuoteEditor: React.FC = () => {
                                 <button
                                     onClick={handleDownloadPdf}
                                     disabled={downloadingPdf}
-                                    className="bg-zinc-800 border border-white/10 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-zinc-700 transition-all flex items-center gap-2 disabled:opacity-50"
+                                    className="bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] text-[var(--color-text-primary)] px-5 py-2.5 rounded-xl font-bold hover:bg-zinc-700 transition-all flex items-center gap-2 disabled:opacity-50"
                                 >
                                     {downloadingPdf ? <FaSpinner className="animate-spin" /> : <FaFilePdf className="text-red-400" />}
                                     PDF
@@ -297,7 +297,7 @@ const QuoteEditor: React.FC = () => {
                             <button
                                 onClick={handleSave}
                                 disabled={saving || sending}
-                                className="bg-zinc-800 text-white border border-white/10 px-5 py-2.5 rounded-xl font-bold hover:bg-zinc-700 transition-all flex items-center gap-2 disabled:opacity-50"
+                                className="bg-[var(--color-bg-surface-2)] text-[var(--color-text-primary)] border border-[var(--color-border)] px-5 py-2.5 rounded-xl font-bold hover:bg-zinc-700 transition-all flex items-center gap-2 disabled:opacity-50"
                             >
                                 {saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
                                 Save
@@ -336,61 +336,61 @@ const QuoteEditor: React.FC = () => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div className="lg:col-span-2 space-y-6">
-                        <div className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6">
-                            <h3 className="text-xl font-bold mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
+                        <div className="bg-[var(--color-bg-surface-2)]/50 border border-[var(--color-border)] rounded-2xl p-6">
+                            <h3 className="text-xl font-bold mb-6 flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
                                 <span className="p-2 bg-emerald-500/10 rounded-lg text-emerald-400"><FaHotel /></span>
                                 Accommodation
                             </h3>
                             <div className="space-y-4">
                                 {quote.sections?.hotels?.map((hotel, index: number) => (
-                                    <div key={index} className="bg-black/40 rounded-xl p-4 border border-white/5 flex justify-between items-center">
+                                    <div key={index} className="bg-[var(--color-bg-surface-hover)] rounded-xl p-4 border border-[var(--color-border-subtle)] flex justify-between items-center">
                                         <div>
                                             <h4 className="font-bold text-lg">{hotel.name}</h4>
-                                            <p className="text-gray-400 text-sm">{hotel.city} - {hotel.roomType} - {hotel.nights} Nights</p>
+                                            <p className="text-[var(--color-text-secondary)] text-sm">{hotel.city} - {hotel.roomType} - {hotel.nights} Nights</p>
                                         </div>
                                         <div className="text-right">
                                             <p className="text-emerald-400 font-bold">INR {hotel.total?.toLocaleString()}</p>
-                                            <p className="text-xs text-gray-500">INR {hotel.unitPrice?.toLocaleString()} / night</p>
+                                            <p className="text-xs text-[var(--color-text-muted)]">INR {hotel.unitPrice?.toLocaleString()} / night</p>
                                         </div>
                                     </div>
                                 ))}
                                 {(!quote.sections?.hotels || quote.sections.hotels.length === 0) && (
-                                    <p className="text-gray-500 italic text-center py-3">No hotels added.</p>
+                                    <p className="text-[var(--color-text-muted)] italic text-center py-3">No hotels added.</p>
                                 )}
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6">
+                            <div className="bg-[var(--color-bg-surface-2)]/50 border border-[var(--color-border)] rounded-2xl p-6">
                                 <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                                     <FaPlane className="text-blue-400" /> Transport
                                 </h3>
                                 <div className="space-y-3">
                                     {quote.sections?.transport?.map((transport, index: number) => (
-                                        <div key={index} className="text-sm bg-black/40 p-3 rounded-lg flex justify-between">
+                                        <div key={index} className="text-sm bg-[var(--color-bg-surface-hover)] p-3 rounded-lg flex justify-between">
                                             <span>{transport.type}</span>
                                             <span className="text-emerald-400">INR {transport.total?.toLocaleString()}</span>
                                         </div>
                                     ))}
                                     {(!quote.sections?.transport || quote.sections.transport.length === 0) && (
-                                        <p className="text-gray-500 italic text-center py-3">No transport added.</p>
+                                        <p className="text-[var(--color-text-muted)] italic text-center py-3">No transport added.</p>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="bg-zinc-900/50 border border-white/10 rounded-2xl p-6">
+                            <div className="bg-[var(--color-bg-surface-2)]/50 border border-[var(--color-border)] rounded-2xl p-6">
                                 <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
                                     <FaTicketAlt className="text-purple-400" /> Activities
                                 </h3>
                                 <div className="space-y-3">
                                     {quote.sections?.activities?.map((activity, index: number) => (
-                                        <div key={index} className="text-sm bg-black/40 p-3 rounded-lg flex justify-between">
+                                        <div key={index} className="text-sm bg-[var(--color-bg-surface-hover)] p-3 rounded-lg flex justify-between">
                                             <span className="truncate max-w-[120px]">{activity.name}</span>
                                             <span className="text-emerald-400">INR {activity.total?.toLocaleString()}</span>
                                         </div>
                                     ))}
                                     {(!quote.sections?.activities || quote.sections.activities.length === 0) && (
-                                        <p className="text-gray-500 italic text-center py-3">No activities added.</p>
+                                        <p className="text-[var(--color-text-muted)] italic text-center py-3">No activities added.</p>
                                     )}
                                 </div>
                             </div>
@@ -410,42 +410,42 @@ const QuoteEditor: React.FC = () => {
                     </div>
 
                     <div className="lg:col-span-1">
-                        <div className="bg-zinc-900 border border-white/10 rounded-2xl p-6 sticky top-24 no-print">
-                            <h3 className="text-xl font-bold mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
+                        <div className="bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] rounded-2xl p-6 sticky top-24 no-print">
+                            <h3 className="text-xl font-bold mb-6 flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
                                 <span className="p-2 bg-yellow-500/10 rounded-lg text-yellow-400"><FaCalculator /></span>
                                 Pricing
                             </h3>
 
                             <div className="space-y-6">
                                 <div>
-                                    <label className="block text-xs text-gray-400 uppercase tracking-widest mb-2">Net Cost</label>
-                                    <div className="bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-lg font-mono text-gray-400">
+                                    <label className="block text-xs text-[var(--color-text-secondary)] uppercase tracking-widest mb-2">Net Cost</label>
+                                    <div className="bg-[var(--color-bg-surface-hover)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-lg font-mono text-[var(--color-text-secondary)]">
                                         INR {costs.net.toLocaleString()}
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs text-gray-400 uppercase tracking-widest mb-2">Margin Percentage (%)</label>
+                                    <label className="block text-xs text-[var(--color-text-secondary)] uppercase tracking-widest mb-2">Margin Percentage (%)</label>
                                     <input
                                         type="number"
                                         value={costs.margin}
                                         onChange={e => setCosts({ ...costs, margin: parseFloat(e.target.value) || 0 })}
-                                        className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-lg font-mono text-white focus:border-emerald-500 outline-none transition-all"
+                                        className="w-full bg-[var(--color-bg-surface-hover)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-lg font-mono text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                     />
                                 </div>
 
-                                <div className="pt-4 border-t border-white/10 space-y-3">
+                                <div className="pt-4 border-t border-[var(--color-border)] space-y-3">
                                     <div className="flex justify-between items-center">
-                                        <span className="text-gray-400 text-sm">Our Profit</span>
+                                        <span className="text-[var(--color-text-secondary)] text-sm">Our Profit</span>
                                         <span className="text-emerald-400 font-bold">INR {(costs.final - costs.net).toLocaleString()}</span>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-gray-400 text-sm">Per Person</span>
-                                        <span className="text-white font-bold">INR {costs.perHead.toLocaleString()}</span>
+                                        <span className="text-[var(--color-text-secondary)] text-sm">Per Person</span>
+                                        <span className="text-[var(--color-text-primary)] font-bold">INR {costs.perHead.toLocaleString()}</span>
                                     </div>
                                     <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 mt-4">
                                         <p className="text-[10px] text-emerald-400 uppercase tracking-widest mb-1 font-bold">Total Quote Price</p>
-                                        <p className="text-3xl font-bold text-white">INR {costs.final.toLocaleString()}</p>
+                                        <p className="text-3xl font-bold text-[var(--color-text-primary)]">INR {costs.final.toLocaleString()}</p>
                                     </div>
                                 </div>
                             </div>
@@ -461,13 +461,13 @@ const QuoteEditor: React.FC = () => {
                         className="mt-10 border border-dashed border-purple-500/30 rounded-2xl p-10 flex flex-col items-center justify-center text-center bg-purple-500/5"
                     >
                         <h3 className="text-xl font-bold text-purple-300 mb-2">No Itinerary Yet</h3>
-                        <p className="text-gray-500 mb-6 max-w-md">
+                        <p className="text-[var(--color-text-muted)] mb-6 max-w-md">
                             Generate an AI day-by-day itinerary to include a polished travel plan with this quote.
                         </p>
                         <button
                             onClick={handleGenerateItinerary}
                             disabled={generatingItinerary}
-                            className="bg-purple-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-purple-500 transition-all flex items-center gap-2"
+                            className="bg-purple-600 text-[var(--color-text-primary)] px-8 py-3 rounded-xl font-bold hover:bg-purple-500 transition-all flex items-center gap-2"
                         >
                             <FaMap /> Generate Itinerary
                         </button>

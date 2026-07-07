@@ -24,12 +24,12 @@ const ThankYou: React.FC = () => {
         );
 
     return (
-        <div className="min-h-screen bg-black flex items-center justify-center p-4">
+        <div className="min-h-screen bg-[var(--color-bg-base)] flex items-center justify-center p-4">
             <motion.div
                 initial={{ opacity: 0, scale: 0.96, y: 16 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className="max-w-2xl w-full overflow-hidden rounded-[32px] border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.12),_transparent_38%),linear-gradient(180deg,rgba(24,24,27,0.96),rgba(10,10,12,0.96))] p-8 md:p-10 text-center shadow-[0_30px_80px_rgba(0,0,0,0.42)]"
+                className="max-w-2xl w-full overflow-hidden rounded-[32px] border border-[var(--color-border)] bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.12),_transparent_38%),linear-gradient(180deg,rgba(24,24,27,0.96),rgba(10,10,12,0.96))] p-8 md:p-10 text-center shadow-[0_30px_80px_rgba(0,0,0,0.42)]"
             >
                 <motion.div
                     initial={{ scale: 0 }}
@@ -40,7 +40,7 @@ const ThankYou: React.FC = () => {
                     <FaCheckCircle className="mx-auto text-6xl text-emerald-400" />
                 </motion.div>
 
-                <h1 className="mb-4 text-3xl font-bold text-white md:text-4xl">Trip request received</h1>
+                <h1 className="mb-4 text-3xl font-bold text-[var(--color-text-primary)] md:text-4xl">Trip request received</h1>
                 <p className="mx-auto mb-8 max-w-xl text-base text-white/65 md:text-lg">
                     Your journey brief is in. We&apos;ll start matching it with the right partners and quotes will appear as soon as they&apos;re prepared.
                 </p>
@@ -52,7 +52,7 @@ const ThankYou: React.FC = () => {
                                 <FaRegClock className="text-xl text-emerald-300" />
                             </div>
                             <div>
-                                <h2 className="text-xl font-semibold text-white">Create your traveler account next</h2>
+                                <h2 className="text-xl font-semibold text-[var(--color-text-primary)]">Create your traveler account next</h2>
                                 <p className="mt-2 text-sm leading-6 text-white/65">
                                     This lets you track quote progress, review offers later, and see everything in your traveler dashboard without resubmitting the trip.
                                 </p>
@@ -69,7 +69,7 @@ const ThankYou: React.FC = () => {
                             </Link>
                             <Link
                                 to="/login?role=USER"
-                                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 font-semibold text-white transition-colors hover:border-white/20 hover:bg-white/10"
+                                className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--color-border)] bg-white/5 px-6 py-3 font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-white/10"
                             >
                                 I already have an account
                             </Link>
@@ -80,7 +80,7 @@ const ThankYou: React.FC = () => {
                 <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
                     <Link
                         to={getDashboardPath()}
-                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 px-6 py-3 font-bold text-white transition-all hover:from-emerald-400 hover:to-emerald-500"
+                        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 px-6 py-3 font-bold text-[var(--color-text-primary)] transition-all hover:from-emerald-400 hover:to-emerald-500"
                     >
                         <FaPlaneDeparture />
                         {user ? 'Go to Dashboard' : 'Back to Home'}
@@ -88,7 +88,7 @@ const ThankYou: React.FC = () => {
                     {!user ? (
                         <Link
                             to="/plan-journey"
-                            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 font-semibold text-white/70 transition-colors hover:text-white"
+                            className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white/5 px-6 py-3 font-semibold text-white/70 transition-colors hover:text-[var(--color-text-primary)]"
                         >
                             Submit another trip
                         </Link>

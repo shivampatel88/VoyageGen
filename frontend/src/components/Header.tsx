@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { FaPlaneDeparture, FaBars, FaTimes } from 'react-icons/fa';
 import { gsap } from 'gsap';
+import ThemeToggle from './ThemeToggle';
 
 const Header: React.FC = () => {
     const headerRef = useRef<HTMLHeadingElement>(null);
@@ -30,7 +31,7 @@ const Header: React.FC = () => {
             <header
                 ref={headerRef}
                 className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 py-4 ${
-                    scrolled ? 'bg-black/40 backdrop-blur-xl border-b border-white/5' : 'bg-transparent'
+                    scrolled ? 'portal-header border-b' : 'bg-transparent'
                 }`}
             >
                 {/* Aurora Subtle Glow Behind Header when Scrolled */}
@@ -42,13 +43,13 @@ const Header: React.FC = () => {
 
                 <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
                     {/* Logo */}
-                    <Link to="/" className="flex items-center gap-2 text-2xl font-bold tracking-tighter cursor-pointer text-white drop-shadow-md z-50">
+                    <Link to="/" className="flex items-center gap-2 text-2xl font-bold tracking-tighter cursor-pointer drop-shadow-md z-50" style={{ color: 'var(--color-text-primary)' }}>
                         <FaPlaneDeparture className="text-emerald-400" />
-                        <span>Voyage<span className="text-white/70 font-light">Gen</span></span>
+                        <span>Voyage<span style={{ color: 'var(--color-text-secondary)' }} className="font-light">Gen</span></span>
                     </Link>
 
                     {/* Desktop Nav Links */}
-                    <nav className="hidden lg:flex gap-10 text-sm font-medium text-white/80">
+                    <nav className="hidden lg:flex gap-10 text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}>
                         <a href="#how-it-works" className="hover:text-emerald-400 transition-colors relative group">
                             How It Works
                             <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-emerald-400 transition-all duration-300 group-hover:w-full" />
@@ -69,17 +70,18 @@ const Header: React.FC = () => {
 
                     {/* CTAs */}
                     <div className="hidden lg:flex items-center gap-4 z-50">
-                        <Link to="/login" className="text-sm font-medium text-white/70 hover:text-white transition-colors">
+                        <Link to="/login" className="text-sm font-medium transition-colors" style={{ color: 'var(--color-text-secondary)' }} onMouseOver={(e) => e.currentTarget.style.color = 'var(--color-text-primary)'} onMouseOut={(e) => e.currentTarget.style.color = 'var(--color-text-secondary)'}>
                             Login
                         </Link>
-                        <Link to="/plan-journey" className="px-6 py-2.5 bg-white text-black rounded-full text-sm font-bold hover:scale-105 transition-transform drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                        <Link to="/plan-journey" className="px-6 py-2.5 rounded-full text-sm font-bold hover:scale-105 transition-transform" style={{ backgroundColor: 'var(--color-text-primary)', color: 'var(--color-text-inverse)' }}>
                             Plan Your Trip
                         </Link>
+                        <ThemeToggle className="ml-2" />
                     </div>
 
                     {/* Mobile Menu Toggle */}
                     <button 
-                        className="lg:hidden text-white/90 z-50 hover:text-emerald-400 transition-colors"
+                        className="lg:hidden z-50 hover:text-emerald-400 transition-colors" style={{ color: 'var(--color-text-primary)' }}
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                     >
                         {mobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
@@ -88,16 +90,17 @@ const Header: React.FC = () => {
             </header>
 
             {/* Mobile Menu Overlay */}
-            <div className={`fixed inset-0 bg-black/95 backdrop-blur-2xl z-40 lg:hidden transition-opacity duration-300 flex flex-col justify-center items-center gap-8 ${
+            <div className={`fixed inset-0 z-40 lg:hidden transition-opacity duration-300 flex flex-col justify-center items-center gap-8 ${
                 mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-            }`}>
-                <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="text-xl font-medium text-white/80 hover:text-emerald-400">How It Works</a>
-                <a href="#features" onClick={() => setMobileMenuOpen(false)} className="text-xl font-medium text-white/80 hover:text-emerald-400">Features</a>
-                <a href="#comparison" onClick={() => setMobileMenuOpen(false)} className="text-xl font-medium text-white/80 hover:text-emerald-400">Compare</a>
-                <a href="#destinations" onClick={() => setMobileMenuOpen(false)} className="text-xl font-medium text-white/80 hover:text-emerald-400">Destinations</a>
+            }`} style={{ backgroundColor: 'color-mix(in srgb, var(--color-bg-base) 96%, transparent)' }}>
+                <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="text-xl font-medium hover:text-emerald-400" style={{ color: 'var(--color-text-secondary)' }}>How It Works</a>
+                <a href="#features" onClick={() => setMobileMenuOpen(false)} className="text-xl font-medium hover:text-emerald-400" style={{ color: 'var(--color-text-secondary)' }}>Features</a>
+                <a href="#comparison" onClick={() => setMobileMenuOpen(false)} className="text-xl font-medium hover:text-emerald-400" style={{ color: 'var(--color-text-secondary)' }}>Compare</a>
+                <a href="#destinations" onClick={() => setMobileMenuOpen(false)} className="text-xl font-medium hover:text-emerald-400" style={{ color: 'var(--color-text-secondary)' }}>Destinations</a>
                 
-                <div className="flex flex-col gap-4 mt-8 w-64">
-                    <Link to="/plan-journey" onClick={() => setMobileMenuOpen(false)} className="w-full py-3 bg-white text-black text-center rounded-full font-bold">
+                <div className="flex flex-col gap-4 mt-8 w-64 items-center">
+                    <ThemeToggle className="mb-4" />
+                    <Link to="/plan-journey" onClick={() => setMobileMenuOpen(false)} className="w-full py-3 text-center rounded-full font-bold" style={{ backgroundColor: 'var(--color-text-primary)', color: 'var(--color-text-inverse)' }}>
                         Plan Your Trip
                     </Link>
                     <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="w-full py-3 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-center rounded-full font-bold">

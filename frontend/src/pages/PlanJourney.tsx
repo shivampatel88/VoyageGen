@@ -77,17 +77,17 @@ const dateInputRef = useRef<HTMLInputElement>(null);
     };
 
     return (
-        <div className="min-h-screen bg-black text-white flex flex-col">
+        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)] flex flex-col">
             <main className="flex-grow flex items-center justify-center p-4 md:p-8 mt-20">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="w-full max-w-3xl bg-zinc-900/50 border border-white/10 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-sm"
+                    className="w-full max-w-3xl bg-[var(--color-bg-surface-2)]/50 border border-[var(--color-border)] rounded-2xl overflow-hidden shadow-2xl backdrop-blur-sm"
                 >
                     {/* Header */}
-                    <div className="p-8 border-b border-white/10 bg-zinc-900/80">
-                        <h1 className="text-3xl md:text-4xl font-serif text-white text-center">Plan Your Journey</h1>
-                        <p className="text-gray-400 text-center mt-2">Tell us your preferences and we'll craft the perfect itinerary.</p>
+                    <div className="p-8 border-b border-[var(--color-border)] bg-[var(--color-bg-surface-2)]/80">
+                        <h1 className="text-3xl md:text-4xl font-serif text-[var(--color-text-primary)] text-center">Plan Your Journey</h1>
+                        <p className="text-[var(--color-text-secondary)] text-center mt-2">Tell us your preferences and we'll craft the perfect itinerary.</p>
                     </div>
 
                     {/* Form */}
@@ -96,7 +96,7 @@ const dateInputRef = useRef<HTMLInputElement>(null);
 
                             {/* Destination */}
                             <div className="col-span-2">
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Where to?</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Where to?</label>
                                 <div className="relative">
                                     <FaPlane className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
                                     <input
@@ -105,7 +105,7 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                                         value={formData.destination}
                                         onChange={handleChange}
                                         placeholder="e.g., Italy, Maldives, Japan"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-12 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
                                         required
                                     />
                                 </div>
@@ -113,12 +113,12 @@ const dateInputRef = useRef<HTMLInputElement>(null);
 
                             {/* Trip Type */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Trip Type</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Trip Type</label>
                                 <select
                                     name="tripType"
                                     value={formData.tripType}
                                     onChange={handleChange}
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                     required
                                 >
                                     <option value="" disabled hidden>Select Trip</option>
@@ -132,21 +132,21 @@ const dateInputRef = useRef<HTMLInputElement>(null);
 
                             {/* Budget */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Budget (Total)</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Budget (Total)</label>
                                 <input
                                     type="number"
                                     name="budget"
                                     value={formData.budget}
                                     onChange={handleChange}
                                     placeholder="e.g., 100000"
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                     required
                                 />
                             </div>
 
                             {/* Dates */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Start Date</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Start Date</label>
                         <div className="relative group">
                             {/* Interactive Icon Layer */}
                             <div
@@ -173,7 +173,7 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                                 min={new Date().toISOString().split('T')[0]}
                                 value={formData.startDate}
                                 onChange={handleChange}
-                                className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:border-emerald-500 outline-none hide-calendar-picker z-10 relative"
+                                className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-12 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none hide-calendar-picker z-10 relative"
                                 required
                             />
                         </div>
@@ -181,14 +181,14 @@ const dateInputRef = useRef<HTMLInputElement>(null);
 
                             {/* Duration */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Duration (Days)</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Duration (Days)</label>
                                 <input
                                     type="number"
                                     name="duration"
                                     value={formData.duration}
                                     onChange={handleChange}
                                     placeholder="e.g., 7"
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                     required
                                 />
                             </div>
@@ -196,7 +196,7 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                             {/* Pax */}
                             <div className="col-span-2 grid grid-cols-2 gap-6">
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-400 mb-2">Adults</label>
+                                    <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Adults</label>
                                     <div className="relative">
                                         <FaUserFriends className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
                                         <input
@@ -205,26 +205,26 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                                             value={formData.pax.adults}
                                             onChange={handleChange}
                                             min="1"
-                                            className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:border-emerald-500 outline-none"
+                                            className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-12 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                         />
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-400 mb-2">Children</label>
+                                    <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Children</label>
                                     <input
                                         type="number"
                                         name="pax.children"
                                         value={formData.pax.children}
                                         onChange={handleChange}
                                         min="0"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                     />
                                 </div>
                             </div>
 
                             {/* Description / Smart Query */}
                             <div className="col-span-2">
-                                <label className="block text-sm font-medium text-gray-400 mb-2">
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">
                                     Special Requirements / Describe your dream trip
                                 </label>
                                 <textarea
@@ -232,16 +232,16 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                                     value={formData.description}
                                     onChange={handleChange as any}
                                     placeholder="e.g., I want a quiet beachfront villa with a private pool and vegetarian dining options..."
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none h-32 resize-none"
+                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none h-32 resize-none"
                                 />
-                                <p className="text-xs text-gray-500 mt-2">
+                                <p className="text-xs text-[var(--color-text-muted)] mt-2">
                                     💡 We will use this description to find the best matching partners for you.
                                 </p>
                             </div>
 
                             {/* Hotel Star Rating */}
                             <div className="col-span-2">
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Hotel Preference (Stars)</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Hotel Preference (Stars)</label>
                                 <div className="flex gap-4">
                                     {[3, 4, 5].map((star) => (
                                         <button
@@ -250,7 +250,7 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                                             onClick={() => handleStarClick(star)}
                                             className={`flex-1 py-3 rounded-xl border transition-all flex items-center justify-center gap-2 ${formData.hotelStar === star
                                                 ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400'
-                                                : 'bg-black/50 border-white/10 text-gray-400 hover:border-white/30'
+                                                : 'bg-[var(--color-bg-base)]/50 border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-white/30'
                                                 }`}
                                         >
                                             <span className="font-bold text-lg">{star}</span>
@@ -261,8 +261,8 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                             </div>
 
                             {/* Contact Info */}
-                            <div className="col-span-2 border-t border-white/10 pt-6 mt-2">
-                                <h3 className="text-lg font-serif text-white mb-4">Contact Details</h3>
+                            <div className="col-span-2 border-t border-[var(--color-border)] pt-6 mt-2">
+                                <h3 className="text-lg font-serif text-[var(--color-text-primary)] mb-4">Contact Details</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <input
                                         type="text"
@@ -270,7 +270,7 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                                         value={formData.contactInfo.name}
                                         onChange={handleChange}
                                         placeholder="Full Name"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                         required
                                     />
                                     <input
@@ -279,7 +279,7 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                                         value={formData.contactInfo.email}
                                         onChange={handleChange}
                                         placeholder="Email Address"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                         required
                                     />
                                     <input
@@ -288,7 +288,7 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                                         value={formData.contactInfo.phone}
                                         onChange={handleChange}
                                         placeholder="Phone Number"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                         required
                                     />
                                 </div>
@@ -299,7 +299,7 @@ const dateInputRef = useRef<HTMLInputElement>(null);
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-emerald-400 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-emerald-400/20"
+                            className="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-emerald-400 hover:text-[var(--color-text-primary)] transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-emerald-400/20"
                         >
                             {loading ? 'Submitting...' : 'Get My Free Quote'}
                         </button>

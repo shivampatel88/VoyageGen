@@ -39,7 +39,7 @@ const Inventory: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-black text-white font-sans selection:bg-emerald-500 selection:text-white">
+        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)] font-sans selection:bg-emerald-500 selection:text-[var(--color-text-primary)]">
             <AgentHeader />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -47,7 +47,7 @@ const Inventory: React.FC = () => {
                     <h1 className="text-4xl font-serif font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent mb-4">
                         Inventory Management
                     </h1>
-                    <p className="text-gray-400 max-w-2xl mx-auto">
+                    <p className="text-[var(--color-text-secondary)] max-w-2xl mx-auto">
                         Expand your offerings by adding new hotels, transport options, and exclusive activities to your portfolio.
                     </p>
                 </div>
@@ -59,7 +59,7 @@ const Inventory: React.FC = () => {
                             variants={tabVariants}
                             animate={activeTab === 'hotel' ? 'active' : 'inactive'}
                             onClick={() => setActiveTab('hotel')}
-                            className="flex items-center gap-3 px-8 py-4 rounded-2xl font-bold transition-all border border-white/5 hover:border-emerald-500/30"
+                            className="flex items-center gap-3 px-8 py-4 rounded-2xl font-bold transition-all border border-[var(--color-border-subtle)] hover:border-emerald-500/30"
                         >
                             <FaHotel className="text-xl" /> Hotels
                         </motion.button>
@@ -67,7 +67,7 @@ const Inventory: React.FC = () => {
                             variants={tabVariants}
                             animate={activeTab === 'transport' ? 'active' : 'inactive'}
                             onClick={() => setActiveTab('transport')}
-                            className="flex items-center gap-3 px-8 py-4 rounded-2xl font-bold transition-all border border-white/5 hover:border-emerald-500/30"
+                            className="flex items-center gap-3 px-8 py-4 rounded-2xl font-bold transition-all border border-[var(--color-border-subtle)] hover:border-emerald-500/30"
                         >
                             <FaCar className="text-xl" /> Transport
                         </motion.button>
@@ -75,7 +75,7 @@ const Inventory: React.FC = () => {
                             variants={tabVariants}
                             animate={activeTab === 'activity' ? 'active' : 'inactive'}
                             onClick={() => setActiveTab('activity')}
-                            className="flex items-center gap-3 px-8 py-4 rounded-2xl font-bold transition-all border border-white/5 hover:border-emerald-500/30"
+                            className="flex items-center gap-3 px-8 py-4 rounded-2xl font-bold transition-all border border-[var(--color-border-subtle)] hover:border-emerald-500/30"
                         >
                             <FaUmbrellaBeach className="text-xl" /> Activities
                         </motion.button>
@@ -86,7 +86,7 @@ const Inventory: React.FC = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         key={activeTab}
-                        className="bg-zinc-900/50 border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden backdrop-blur-xl"
+                        className="bg-[var(--color-bg-surface-2)]/50 border border-[var(--color-border)] rounded-3xl p-8 md:p-12 relative overflow-hidden backdrop-blur-xl"
                     >
                         {/* Background Decoration */}
                         <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
@@ -101,8 +101,8 @@ const Inventory: React.FC = () => {
                                 {activeTab === 'activity' && <FaUmbrellaBeach className="text-2xl" />}
                             </div>
                             <div>
-                                <h3 className="text-2xl font-bold text-white capitalize">Add New {activeTab}</h3>
-                                <p className="text-gray-400 text-sm">Fill in the details to add to your inventory</p>
+                                <h3 className="text-2xl font-bold text-[var(--color-text-primary)] capitalize">Add New {activeTab}</h3>
+                                <p className="text-[var(--color-text-secondary)] text-sm">Fill in the details to add to your inventory</p>
                             </div>
                         </div>
 
@@ -111,31 +111,31 @@ const Inventory: React.FC = () => {
                                 <div className="space-y-4">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div className="space-y-2">
-                                            <label className="text-sm text-gray-400 ml-1">Hotel Name</label>
+                                            <label className="text-sm text-[var(--color-text-secondary)] ml-1">Hotel Name</label>
                                             <div className="relative">
-                                                <FaHotel className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                                <FaHotel className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                                 <input
                                                     type="text"
                                                     name="name"
                                                     value={formData.name || ''}
                                                     placeholder="e.g. Grand Hyatt"
                                                     onChange={handleInputChange}
-                                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all"
+                                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                                     required
                                                 />
                                             </div>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-sm text-gray-400 ml-1">City</label>
+                                            <label className="text-sm text-[var(--color-text-secondary)] ml-1">City</label>
                                             <div className="relative">
-                                                <FaMapMarkerAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                                <FaMapMarkerAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                                 <input
                                                     type="text"
                                                     name="city"
                                                     value={formData.city || ''}
                                                     placeholder="e.g. Mumbai"
                                                     onChange={handleInputChange}
-                                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all"
+                                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                                     required
                                                 />
                                             </div>
@@ -143,14 +143,14 @@ const Inventory: React.FC = () => {
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div className="space-y-2">
-                                            <label className="text-sm text-gray-400 ml-1">Star Rating</label>
+                                            <label className="text-sm text-[var(--color-text-secondary)] ml-1">Star Rating</label>
                                             <div className="relative">
-                                                <FaStar className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                                <FaStar className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                                 <select
                                                     name="starRating"
                                                     value={formData.starRating || ''}
                                                     onChange={handleInputChange}
-                                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all appearance-none cursor-pointer"
+                                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all appearance-none cursor-pointer"
                                                 >
                                                     <option value="">Select Rating</option>
                                                     <option value="3">3 Star</option>
@@ -160,16 +160,16 @@ const Inventory: React.FC = () => {
                                             </div>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-sm text-gray-400 ml-1">Price per Night (Avg)</label>
+                                            <label className="text-sm text-[var(--color-text-secondary)] ml-1">Price per Night (Avg)</label>
                                             <div className="relative">
-                                                <FaMoneyBillWave className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                                <FaMoneyBillWave className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                                 <input
                                                     type="number"
                                                     name="price"
                                                     value={formData.price || ''}
                                                     placeholder="e.g. 5000"
                                                     onChange={handleInputChange}
-                                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all"
+                                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                                 />
                                             </div>
                                         </div>
@@ -181,47 +181,47 @@ const Inventory: React.FC = () => {
                                 <div className="space-y-4">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div className="space-y-2">
-                                            <label className="text-sm text-gray-400 ml-1">Vehicle Type</label>
+                                            <label className="text-sm text-[var(--color-text-secondary)] ml-1">Vehicle Type</label>
                                             <div className="relative">
-                                                <FaCar className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                                <FaCar className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                                 <input
                                                     type="text"
                                                     name="type"
                                                     value={formData.type || ''}
                                                     placeholder="e.g. SUV, Sedan"
                                                     onChange={handleInputChange}
-                                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all"
+                                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                                     required
                                                 />
                                             </div>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-sm text-gray-400 ml-1">Price Per Day</label>
+                                            <label className="text-sm text-[var(--color-text-secondary)] ml-1">Price Per Day</label>
                                             <div className="relative">
-                                                <FaMoneyBillWave className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                                <FaMoneyBillWave className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                                 <input
                                                     type="number"
                                                     name="price"
                                                     value={formData.price || ''}
                                                     placeholder="e.g. 2500"
                                                     onChange={handleInputChange}
-                                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all"
+                                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                                     required
                                                 />
                                             </div>
                                         </div>
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-sm text-gray-400 ml-1">City / Region</label>
+                                        <label className="text-sm text-[var(--color-text-secondary)] ml-1">City / Region</label>
                                         <div className="relative">
-                                            <FaMapMarkerAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                            <FaMapMarkerAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                             <input
                                                 type="text"
                                                 name="city"
                                                 value={formData.city || ''}
                                                 placeholder="e.g. Delhi NCR"
                                                 onChange={handleInputChange}
-                                                className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all"
+                                                className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                             />
                                         </div>
                                     </div>
@@ -231,47 +231,47 @@ const Inventory: React.FC = () => {
                             {activeTab === 'activity' && (
                                 <div className="space-y-4">
                                     <div className="space-y-2">
-                                        <label className="text-sm text-gray-400 ml-1">Activity Name</label>
+                                        <label className="text-sm text-[var(--color-text-secondary)] ml-1">Activity Name</label>
                                         <div className="relative">
-                                            <FaUmbrellaBeach className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                            <FaUmbrellaBeach className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                             <input
                                                 type="text"
                                                 name="name"
                                                 value={formData.name || ''}
                                                 placeholder="e.g. Scuba Diving"
                                                 onChange={handleInputChange}
-                                                className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all"
+                                                className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                                 required
                                             />
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div className="space-y-2">
-                                            <label className="text-sm text-gray-400 ml-1">City / Location</label>
+                                            <label className="text-sm text-[var(--color-text-secondary)] ml-1">City / Location</label>
                                             <div className="relative">
-                                                <FaMapMarkerAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                                <FaMapMarkerAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                                 <input
                                                     type="text"
                                                     name="city"
                                                     value={formData.city || ''}
                                                     placeholder="e.g. Goa"
                                                     onChange={handleInputChange}
-                                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all"
+                                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                                     required
                                                 />
                                             </div>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-sm text-gray-400 ml-1">Price Per Person</label>
+                                            <label className="text-sm text-[var(--color-text-secondary)] ml-1">Price Per Person</label>
                                             <div className="relative">
-                                                <FaMoneyBillWave className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+                                                <FaMoneyBillWave className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                                                 <input
                                                     type="number"
                                                     name="price"
                                                     value={formData.price || ''}
                                                     placeholder="e.g. 1500"
                                                     onChange={handleInputChange}
-                                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:border-emerald-500 outline-none transition-all"
+                                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-10 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none transition-all"
                                                     required
                                                 />
                                             </div>

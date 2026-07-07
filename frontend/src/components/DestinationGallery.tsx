@@ -36,7 +36,7 @@ const DestinationGallery: React.FC = () => {
     }, []);
 
     return (
-        <section ref={triggerRef} className="relative bg-black text-white overflow-hidden">
+        <section ref={triggerRef} className="relative bg-[var(--color-bg-base)] text-[var(--color-text-primary)] overflow-hidden">
             {/* Ambient Background */}
             <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-900/20 via-black to-black pointer-events-none" />
 
@@ -46,9 +46,9 @@ const DestinationGallery: React.FC = () => {
                 <div className="w-[40vw] flex-shrink-0 pl-20">
                     <span className="text-emerald-400 font-mono text-sm tracking-widest uppercase mb-4 block">Curated Collection</span>
                     <h2 className="text-7xl md:text-8xl font-medium mb-8 leading-tight">
-                        The World <br /> <span className="text-white/30 italic font-serif">Awaits You</span>
+                        The World <br /> <span className="text-[var(--color-text-muted)] italic font-serif">Awaits You</span>
                     </h2>
-                    <p className="text-xl text-gray-400 max-w-md leading-relaxed">
+                    <p className="text-xl text-[var(--color-text-secondary)] max-w-md leading-relaxed">
                         Discover destinations that defy imagination. Hand-picked for their beauty, culture, and exclusivity.
                     </p>
                 </div>
@@ -57,7 +57,7 @@ const DestinationGallery: React.FC = () => {
                 {destinations.map((dest, index) => (
                     <div key={dest.id} className="w-[80vw] md:w-[60vw] h-[70vh] flex-shrink-0 relative group">
                         <div className="absolute inset-0 overflow-hidden rounded-[2rem]">
-                            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-700 z-10" />
+                            <div className="absolute inset-0 bg-[var(--color-bg-base)]/20 group-hover:bg-[var(--color-bg-base)]/0 transition-colors duration-700 z-10" />
                             <img
                                 src={dest.image}
                                 alt={dest.name}
@@ -70,9 +70,9 @@ const DestinationGallery: React.FC = () => {
                         </div>
 
                         {/* Floating Content Card */}
-                        <div className="absolute -bottom-10 -left-10 bg-black/80 backdrop-blur-xl border border-white/10 p-8 rounded-3xl z-20 max-w-md shadow-2xl transform group-hover:-translate-y-4 transition-transform duration-500">
+                        <div className="absolute -bottom-10 -left-10 bg-[var(--color-bg-base)]/80 backdrop-blur-xl border border-[var(--color-border)] p-8 rounded-3xl z-20 max-w-md shadow-2xl transform group-hover:-translate-y-4 transition-transform duration-500">
                             <div className="flex justify-between items-start mb-4">
-                                <span className="text-6xl font-serif text-white/20">0{index + 1}</span>
+                                <span className="text-6xl font-serif text-[var(--color-text-muted)] opacity-30">0{index + 1}</span>
                                 <div className="flex gap-3">
                                     <span className="flex items-center gap-1 text-xs bg-white/10 px-2 py-1 rounded-full text-emerald-300">
                                         <FaTemperatureHigh /> 24°C
@@ -83,7 +83,7 @@ const DestinationGallery: React.FC = () => {
                                 </div>
                             </div>
                             <h3 className="text-4xl font-medium mb-3">{dest.name}</h3>
-                            <p className="text-sm text-gray-400 mb-6 line-clamp-2">{dest.description}</p>
+                            <p className="text-sm text-[var(--color-text-secondary)] mb-6 line-clamp-2">{dest.description}</p>
                             <button className="text-sm font-bold uppercase tracking-widest border-b border-white/30 pb-1 hover:border-white transition-colors">
                                 View Itinerary
                             </button>

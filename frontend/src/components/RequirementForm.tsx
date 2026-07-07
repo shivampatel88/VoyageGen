@@ -82,18 +82,18 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--color-bg-base)]/80 backdrop-blur-sm p-4"
             >
                 <motion.div
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.9, opacity: 0 }}
-                    className="bg-zinc-900 border border-white/10 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
+                    className="bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
                 >
                     {/* Header */}
-                    <div className="flex justify-between items-center p-6 border-b border-white/10 bg-zinc-900/50 shrink-0">
-                        <h2 className="text-2xl font-serif text-white">Plan Your Journey</h2>
-                        <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
+                    <div className="flex justify-between items-center p-6 border-b border-[var(--color-border)] bg-[var(--color-bg-surface-2)]/50 shrink-0">
+                        <h2 className="text-2xl font-serif text-[var(--color-text-primary)]">Plan Your Journey</h2>
+                        <button onClick={onClose} className="text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors">
                             <FaTimes size={24} />
                         </button>
                     </div>
@@ -104,7 +104,7 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
 
                             {/* Destination */}
                             <div className="col-span-2">
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Where to?</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Where to?</label>
                                 <div className="relative">
                                     <FaPlane className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
                                     <input
@@ -113,7 +113,7 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                                         value={formData.destination}
                                         onChange={handleChange}
                                         placeholder="e.g., Italy, Maldives, Japan"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-12 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none transition-all"
                                         required
                                     />
                                 </div>
@@ -121,12 +121,12 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
 
                             {/* Trip Type */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Trip Type</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Trip Type</label>
                                 <select
                                     name="tripType"
                                     value={formData.tripType}
                                     onChange={handleChange}
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                 >
                                     <option>Honeymoon</option>
                                     <option>Family</option>
@@ -138,21 +138,21 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
 
                             {/* Budget */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Budget (Total)</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Budget (Total)</label>
                                 <input
                                     type="number"
                                     name="budget"
                                     value={formData.budget}
                                     onChange={handleChange}
                                     placeholder="e.g., 100000"
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                     required
                                 />
                             </div>
 
                             {/* Dates */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Start Date</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Start Date</label>
                                 <div className="relative">
                                     <FaCalendarAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
                                     <input
@@ -160,21 +160,21 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                                         name="startDate"
                                         value={formData.startDate}
                                         onChange={handleChange}
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:border-emerald-500 outline-none"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-12 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                     />
                                 </div>
                             </div>
 
                             {/* Duration */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Duration (Days)</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Duration (Days)</label>
                                 <input
                                     type="number"
                                     name="duration"
                                     value={formData.duration}
                                     onChange={handleChange}
                                     placeholder="e.g., 7"
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                     required
                                 />
                             </div>
@@ -182,7 +182,7 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                             {/* Pax */}
                             <div className="col-span-2 grid grid-cols-2 gap-6">
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-400 mb-2">Adults</label>
+                                    <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Adults</label>
                                     <div className="relative">
                                         <FaUserFriends className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500" />
                                         <input
@@ -191,26 +191,26 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                                             value={formData.pax.adults}
                                             onChange={handleChange}
                                             min="1"
-                                            className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:border-emerald-500 outline-none"
+                                            className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 pl-12 pr-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                         />
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-400 mb-2">Children</label>
+                                    <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Children</label>
                                     <input
                                         type="number"
                                         name="pax.children"
                                         value={formData.pax.children}
                                         onChange={handleChange}
                                         min="0"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                     />
                                 </div>
                             </div>
 
                             {/* Hotel Star Rating */}
                             <div className="col-span-2">
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Hotel Preference (Stars)</label>
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">Hotel Preference (Stars)</label>
                                 <div className="flex gap-4">
                                     {[3, 4, 5].map((star) => (
                                         <button
@@ -219,7 +219,7 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                                             onClick={() => handleStarClick(star)}
                                             className={`flex-1 py-3 rounded-xl border transition-all flex items-center justify-center gap-2 ${formData.hotelStar === star
                                                 ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400'
-                                                : 'bg-black/50 border-white/10 text-gray-400 hover:border-white/30'
+                                                : 'bg-[var(--color-bg-base)]/50 border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-white/30'
                                                 }`}
                                         >
                                             <span className="font-bold text-lg">{star}</span>
@@ -231,7 +231,7 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
 
                             {/* Description / Smart Query */}
                             <div className="col-span-2">
-                                <label className="block text-sm font-medium text-gray-400 mb-2">
+                                <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">
                                     Special Requirements / Describe your dream trip (Smart Search)
                                 </label>
                                 <textarea
@@ -239,16 +239,16 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                                     value={formData.description}
                                     onChange={handleChange as any}
                                     placeholder="e.g., I want a quiet beachfront villa with a private pool and vegetarian dining options..."
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none h-32 resize-none"
+                                    className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none h-32 resize-none"
                                 />
-                                <p className="text-xs text-gray-500 mt-2">
+                                <p className="text-xs text-[var(--color-text-muted)] mt-2">
                                     💡 Our AI will use this description to find the best matching partners for you.
                                 </p>
                             </div>
 
                             {/* Contact Info */}
-                            <div className="col-span-2 border-t border-white/10 pt-6 mt-2">
-                                <h3 className="text-lg font-serif text-white mb-4">Contact Details</h3>
+                            <div className="col-span-2 border-t border-[var(--color-border)] pt-6 mt-2">
+                                <h3 className="text-lg font-serif text-[var(--color-text-primary)] mb-4">Contact Details</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <input
                                         type="text"
@@ -256,7 +256,7 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                                         value={formData.contactInfo.name}
                                         onChange={handleChange}
                                         placeholder="Full Name"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                         required
                                     />
                                     <input
@@ -265,7 +265,7 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                                         value={formData.contactInfo.email}
                                         onChange={handleChange}
                                         placeholder="Email Address"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                         required
                                     />
                                     <input
@@ -274,7 +274,7 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                                         value={formData.contactInfo.phone}
                                         onChange={handleChange}
                                         placeholder="Phone Number"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 px-4 text-white focus:border-emerald-500 outline-none"
+                                        className="w-full bg-[var(--color-bg-base)]/50 border border-[var(--color-border)] rounded-xl py-3 px-4 text-[var(--color-text-primary)] focus:border-emerald-500 outline-none"
                                         required
                                     />
                                 </div>
@@ -285,7 +285,7 @@ const RequirementForm: React.FC<RequirementFormProps> = ({ isOpen, onClose }) =>
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-emerald-400 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-emerald-400 hover:text-[var(--color-text-primary)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {loading ? 'Submitting...' : 'Get My Free Quote'}
                         </button>

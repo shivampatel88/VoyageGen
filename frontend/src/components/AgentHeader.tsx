@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FaCompass, FaFileInvoiceDollar, FaSignOutAlt, FaBars, FaTimes, FaChartBar, FaPlaneDeparture } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
+import ThemeToggle from './ThemeToggle';
 
 const AgentHeader: React.FC = () => {
     const { user, logout } = useAuth();
@@ -24,13 +25,13 @@ const AgentHeader: React.FC = () => {
     const isActive = (path: string) => location.pathname === path;
 
     return (
-        <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-black/50 border-b border-white/10">
+        <header className="sticky top-0 z-50 w-full portal-header">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
                     {/* Logo */}
-                    <Link to="/agent/dashboard" className="flex items-center gap-2 text-2xl font-bold tracking-tighter cursor-pointer text-white drop-shadow-md z-50 group hover:opacity-90 transition-opacity">
+                    <Link to="/agent/dashboard" className="flex items-center gap-2 text-2xl font-bold tracking-tighter cursor-pointer drop-shadow-md z-50 group hover:opacity-90 transition-opacity" style={{ color: 'var(--color-text-primary)' }}>
                         <FaPlaneDeparture className="text-emerald-400 group-hover:scale-110 transition-transform" />
-                        <span>Voyage<span className="text-white/70 font-light">Gen</span></span>
+                        <span>Voyage<span className="font-light" style={{ color: 'var(--color-text-secondary)' }}>Gen</span></span>
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -41,10 +42,10 @@ const AgentHeader: React.FC = () => {
                                 to={item.path}
                                 className={`relative px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium transition-all duration-300 ${isActive(item.path)
                                     ? 'text-emerald-400 bg-emerald-500/10'
-                                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                    : 'hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-glass)] text-[var(--color-text-muted)]'
                                     }`}
                             >
-                                <item.icon className={isActive(item.path) ? 'text-emerald-400' : 'text-gray-500'} />
+                                <item.icon className={isActive(item.path) ? 'text-emerald-400' : 'text-[var(--color-text-secondary)]'} />
                                 {item.label}
                                 {isActive(item.path) && (
                                     <motion.div
@@ -58,15 +59,16 @@ const AgentHeader: React.FC = () => {
 
                     {/* User Profile & Logout */}
                     <div className="hidden md:flex items-center gap-4">
-                        <div className="flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10">
-                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-500 to-blue-500 flex items-center justify-center text-xs font-bold text-white">
+                        <div className="flex items-center gap-3 px-4 py-2 rounded-full glass border" style={{ borderColor: 'var(--color-border)' }}>
+                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-500 to-blue-500 flex items-center justify-center text-xs font-bold text-[var(--color-text-primary)]">
                                 {user?.name?.charAt(0) || 'A'}
                             </div>
-                            <span className="text-sm font-medium text-gray-300">{user?.name || 'Agent'}</span>
+                            <span className="text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}>{user?.name || 'Agent'}</span>
                         </div>
+                        <ThemeToggle />
                         <button
                             onClick={handleLogout}
-                            className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                            className="p-2 rounded-lg transition-colors hover:text-red-400 hover:bg-red-500/10" style={{ color: 'var(--color-text-muted)' }}
                             title="Logout"
                         >
                             <FaSignOutAlt size={20} />
@@ -76,7 +78,7 @@ const AgentHeader: React.FC = () => {
                     {/* Mobile Menu Button */}
                     <button
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        className="md:hidden p-2 text-gray-400 hover:text-white"
+                        className="md:hidden p-2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
                     >
                         {isMobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
                     </button>
@@ -90,7 +92,8 @@ const AgentHeader: React.FC = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-zinc-900 border-b border-white/10 overflow-hidden"
+                        className="md:hidden overflow-hidden"
+                        style={{ backgroundColor: 'var(--color-bg-surface-2)', borderBottom: '1px solid var(--color-border)' }}
                     >
                         <div className="px-4 py-4 space-y-2">
                             {navItems.map((item) => (
@@ -100,22 +103,26 @@ const AgentHeader: React.FC = () => {
                                     onClick={() => setIsMobileMenuOpen(false)}
                                     className={`block px-4 py-3 rounded-xl flex items-center gap-3 text-base font-medium ${isActive(item.path)
                                         ? 'bg-emerald-500/10 text-emerald-400'
-                                        : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                                        : 'hover:bg-[var(--color-bg-glass)] hover:text-[var(--color-text-primary)] text-[var(--color-text-muted)]'
                                         }`}
                                 >
                                     <item.icon />
                                     {item.label}
                                 </Link>
                             ))}
-                            <div className="pt-4 mt-4 border-t border-white/10">
+                            <div className="pt-4 mt-4 border-t" style={{ borderColor: 'var(--color-border)' }}>
                                 <div className="flex items-center gap-3 px-4 mb-4">
-                                    <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-500 to-blue-500 flex items-center justify-center text-sm font-bold text-white">
+                                    <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-500 to-blue-500 flex items-center justify-center text-sm font-bold text-[var(--color-text-primary)]">
                                         {user?.name?.charAt(0) || 'A'}
                                     </div>
                                     <div>
-                                        <p className="text-white font-medium">{user?.name}</p>
-                                        <p className="text-xs text-gray-500">{user?.email}</p>
+                                        <p className="font-medium" style={{ color: 'var(--color-text-primary)' }}>{user?.name}</p>
+                                        <p className="text-xs" style={{ color: 'var(--color-text-muted)' }}>{user?.email}</p>
                                     </div>
+                                </div>
+                                <div className="flex justify-between items-center px-4 mb-4">
+                                    <span style={{ color: 'var(--color-text-secondary)' }}>Theme</span>
+                                    <ThemeToggle />
                                 </div>
                                 <button
                                     onClick={handleLogout}

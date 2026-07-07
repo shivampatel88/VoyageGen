@@ -73,11 +73,11 @@ const HowItWorks: React.FC = () => {
     ];
 
     return (
-        <section id="how-it-works" ref={sectionRef} className="py-32 relative bg-black">
+        <section id="how-it-works" ref={sectionRef} className="py-32 relative bg-[var(--color-bg-base)]">
             <div className="max-w-5xl mx-auto px-6 relative z-10">
                 <div className="text-center mb-24">
-                    <h2 className="text-4xl md:text-5xl font-black text-white mb-6">How VoyageGen Works</h2>
-                    <p className="text-xl text-white/50 max-w-2xl mx-auto">
+                    <h2 className="text-4xl md:text-5xl font-black text-[var(--color-text-primary)] mb-6">How VoyageGen Works</h2>
+                    <p className="text-xl text-[var(--color-text-secondary)] max-w-2xl mx-auto">
                         A seamless, intelligent pipeline from client request to final booked itinerary.
                     </p>
                 </div>
@@ -93,8 +93,8 @@ const HowItWorks: React.FC = () => {
                             <div key={index} className={`relative flex items-center ${step.align === 'left' ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
                                 
                                 {/* Timeline Node */}
-                                <div className="absolute left-12 md:left-1/2 -translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-full bg-black border-2 border-white/20 z-10 shadow-[0_0_20px_rgba(0,0,0,1)]">
-                                    <div className="text-white/80 font-black text-sm">0{index + 1}</div>
+                                <div className="absolute left-12 md:left-1/2 -translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-bg-base)] border-2 border-[var(--color-border-strong)] z-10 shadow-[0_0_20px_rgba(0,0,0,1)]">
+                                    <div className="text-[var(--color-text-secondary)] font-black text-sm">0{index + 1}</div>
                                 </div>
 
                                 {/* Content Card */}
@@ -103,11 +103,11 @@ const HowItWorks: React.FC = () => {
                                         ref={el => cardsRef.current[index] = el}
                                         className="glass-panel p-8 rounded-2xl glow-border hover:-translate-y-2 transition-transform duration-500"
                                     >
-                                        <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6">
+                                        <div className="w-14 h-14 rounded-2xl bg-white/5 border border-[var(--color-border)] flex items-center justify-center mb-6">
                                             {step.icon}
                                         </div>
-                                        <h3 className="text-2xl font-bold text-white mb-3 tracking-tight">{step.title}</h3>
-                                        <p className="text-white/60 leading-relaxed">
+                                        <h3 className="text-2xl font-bold text-[var(--color-text-primary)] mb-3 tracking-tight">{step.title}</h3>
+                                        <p className="text-[var(--color-text-secondary)] leading-relaxed">
                                             {step.description}
                                         </p>
                                     </div>

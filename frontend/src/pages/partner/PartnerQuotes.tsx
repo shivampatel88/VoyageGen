@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
+import { toast } from 'react-hot-toast';
+import { getToastStyle } from '../../utils/theme';
 import {
     FaEye,
     FaDollarSign,
@@ -100,7 +102,7 @@ const PartnerQuotes: React.FC = () => {
             case 'DECLINED': return <FaTimesCircle className="text-red-400" />;
             case 'SENT_TO_USER': return <FaPaperPlane className="text-blue-400" />;
             case 'READY': return <FaCheckCircle className="text-yellow-400" />;
-            default: return <FaClock className="text-gray-400" />;
+            default: return <FaClock className="text-[var(--color-text-secondary)]" />;
         }
     };
 
@@ -110,7 +112,7 @@ const PartnerQuotes: React.FC = () => {
             case 'DECLINED': return 'bg-red-500/20 text-red-400 border-red-500/30';
             case 'SENT_TO_USER': return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
             case 'READY': return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30';
-            default: return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
+            default: return 'bg-gray-500/20 text-[var(--color-text-secondary)] border-gray-500/30';
         }
     };
 
@@ -118,7 +120,7 @@ const PartnerQuotes: React.FC = () => {
         switch (level) {
             case 'High': return <FaFire className="text-orange-400" />;
             case 'Medium': return <FaEye className="text-blue-400" />;
-            default: return <FaCircle className="text-gray-500 text-xs" />;
+            default: return <FaCircle className="text-[var(--color-text-muted)] text-xs" />;
         }
     };
 
@@ -126,14 +128,16 @@ const PartnerQuotes: React.FC = () => {
         switch (level) {
             case 'High': return 'bg-orange-500/20 text-orange-400 border-orange-500/30';
             case 'Medium': return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
-            default: return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
+            default: return 'bg-gray-500/20 text-[var(--color-text-secondary)] border-gray-500/30';
         }
     };
 
     const handleCopyShareUrl = (url: string | null) => {
         if (url) {
             navigator.clipboard.writeText(url);
-            // Could add toast notification here
+            toast.success('Link copied to clipboard!', {
+                style: getToastStyle(),
+            });
         }
     };
 
@@ -166,16 +170,16 @@ const PartnerQuotes: React.FC = () => {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">My Quotes</h1>
-                    <p className="text-gray-400 mt-1">Manage and track all your submitted quotes</p>
+                    <h1 className="text-3xl font-bold text-[var(--color-text-primary)]">My Quotes</h1>
+                    <p className="text-[var(--color-text-secondary)] mt-1">Manage and track all your submitted quotes</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <div className="relative">
-                        <FaFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+                        <FaFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="pl-10 pr-4 py-2 bg-zinc-900 border border-white/10 rounded-xl text-white text-sm focus:border-emerald-500 outline-none appearance-none cursor-pointer"
+                            className="pl-10 pr-4 py-2 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] rounded-xl text-[var(--color-text-primary)] text-sm focus:border-emerald-500 outline-none appearance-none cursor-pointer"
                         >
                             <option value="">All Status</option>
                             <option value="DRAFT">Draft</option>
@@ -190,24 +194,24 @@ const PartnerQuotes: React.FC = () => {
 
             {/* Stats Summary */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="bg-zinc-900/80 border border-white/10 rounded-xl p-4">
-                    <p className="text-gray-400 text-sm">Total</p>
-                    <p className="text-2xl font-bold text-white">{pagination.total}</p>
+                <div className="bg-[var(--color-bg-surface-2)]/80 border border-[var(--color-border)] rounded-xl p-4">
+                    <p className="text-[var(--color-text-secondary)] text-sm">Total</p>
+                    <p className="text-2xl font-bold text-[var(--color-text-primary)]">{pagination.total}</p>
                 </div>
-                <div className="bg-zinc-900/80 border border-white/10 rounded-xl p-4">
-                    <p className="text-gray-400 text-sm">High Engagement</p>
+                <div className="bg-[var(--color-bg-surface-2)]/80 border border-[var(--color-border)] rounded-xl p-4">
+                    <p className="text-[var(--color-text-secondary)] text-sm">High Engagement</p>
                     <p className="text-2xl font-bold text-orange-400">
                         {quotes.filter(q => q.engagementLevel === 'High').length}
                     </p>
                 </div>
-                <div className="bg-zinc-900/80 border border-white/10 rounded-xl p-4">
-                    <p className="text-gray-400 text-sm">Accepted</p>
+                <div className="bg-[var(--color-bg-surface-2)]/80 border border-[var(--color-border)] rounded-xl p-4">
+                    <p className="text-[var(--color-text-secondary)] text-sm">Accepted</p>
                     <p className="text-2xl font-bold text-emerald-400">
                         {quotes.filter(q => q.status === 'ACCEPTED').length}
                     </p>
                 </div>
-                <div className="bg-zinc-900/80 border border-white/10 rounded-xl p-4">
-                    <p className="text-gray-400 text-sm">Total Value</p>
+                <div className="bg-[var(--color-bg-surface-2)]/80 border border-[var(--color-border)] rounded-xl p-4">
+                    <p className="text-[var(--color-text-secondary)] text-sm">Total Value</p>
                     <p className="text-2xl font-bold text-amber-400">
                         ₹{(quotes.reduce((sum, q) => sum + q.costs.final, 0) / 1000).toFixed(0)}k
                     </p>
@@ -217,10 +221,10 @@ const PartnerQuotes: React.FC = () => {
             {/* Quotes List */}
             <div className="space-y-4">
                 {quotes.length === 0 ? (
-                    <div className="text-center py-12 bg-zinc-900/50 border border-white/10 rounded-2xl">
+                    <div className="text-center py-12 bg-[var(--color-bg-surface-2)]/50 border border-[var(--color-border)] rounded-2xl">
                         <FaQuoteRight className="mx-auto text-4xl text-gray-600 mb-4" />
-                        <p className="text-gray-400">No quotes found</p>
-                        <p className="text-gray-500 text-sm mt-1">Quotes you submit will appear here</p>
+                        <p className="text-[var(--color-text-secondary)]">No quotes found</p>
+                        <p className="text-[var(--color-text-muted)] text-sm mt-1">Quotes you submit will appear here</p>
                     </div>
                 ) : (
                     quotes.map((quote, index) => (
@@ -229,13 +233,13 @@ const PartnerQuotes: React.FC = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.05 }}
-                            className="bg-zinc-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-emerald-500/30 transition-colors"
+                            className="bg-[var(--color-bg-surface-2)]/80 backdrop-blur-xl border border-[var(--color-border)] rounded-2xl p-5 hover:border-emerald-500/30 transition-colors"
                         >
                             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                                 {/* Left: Quote Info */}
                                 <div className="flex-1">
                                     <div className="flex items-center gap-3 mb-2">
-                                        <h3 className="text-lg font-bold text-white">{quote.title}</h3>
+                                        <h3 className="text-lg font-bold text-[var(--color-text-primary)]">{quote.title}</h3>
                                         <span className={`px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(quote.status)}`}>
                                             <span className="flex items-center gap-1">
                                                 {getStatusIcon(quote.status)}
@@ -251,7 +255,7 @@ const PartnerQuotes: React.FC = () => {
                                     </div>
 
                                     {quote.requirement && (
-                                        <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400">
+                                        <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--color-text-secondary)]">
                                             <span className="flex items-center gap-1">
                                                 <FaMapMarkerAlt className="text-emerald-400" />
                                                 {quote.requirement.destination}
@@ -273,23 +277,23 @@ const PartnerQuotes: React.FC = () => {
                                 <div className="flex items-center gap-6">
                                     <div className="text-center">
                                         <p className="text-2xl font-bold text-emerald-400">₹{(quote.costs.final / 1000).toFixed(0)}k</p>
-                                        <p className="text-xs text-gray-500">Total Value</p>
+                                        <p className="text-xs text-[var(--color-text-muted)]">Total Value</p>
                                     </div>
                                     <div className="text-center">
                                         <p className="text-2xl font-bold text-blue-400">₹{(quote.costs.perHead / 1000).toFixed(0)}k</p>
-                                        <p className="text-xs text-gray-500">Per Person</p>
+                                        <p className="text-xs text-[var(--color-text-muted)]">Per Person</p>
                                     </div>
                                     <div className="text-center">
                                         <p className="text-2xl font-bold text-cyan-400">{quote.viewCount}</p>
-                                        <p className="text-xs text-gray-500">Views</p>
+                                        <p className="text-xs text-[var(--color-text-muted)]">Views</p>
                                     </div>
                                 </div>
 
                                 {/* Right: Actions */}
                                 <div className="flex items-center gap-3">
                                     <div className="text-right mr-4">
-                                        <p className="text-xs text-gray-500">Last viewed</p>
-                                        <p className="text-sm text-gray-300">{formatDate(quote.lastViewedAt)}</p>
+                                        <p className="text-xs text-[var(--color-text-muted)]">Last viewed</p>
+                                        <p className="text-sm text-[var(--color-text-secondary)]">{formatDate(quote.lastViewedAt)}</p>
                                     </div>
                                     {quote.shareUrl && (
                                         <button
@@ -310,24 +314,24 @@ const PartnerQuotes: React.FC = () => {
             {/* Pagination */}
             {pagination.total > 0 && (
                 <div className="flex items-center justify-between pt-4">
-                    <p className="text-gray-400 text-sm">
+                    <p className="text-[var(--color-text-secondary)] text-sm">
                         Showing {(pagination.page - 1) * pagination.limit + 1} - {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} quotes
                     </p>
                     <div className="flex items-center gap-2">
                         <button
                             onClick={() => fetchQuotes(pagination.page - 1)}
                             disabled={pagination.page === 1}
-                            className="p-2 bg-zinc-900 border border-white/10 rounded-lg text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-zinc-800 transition-colors"
+                            className="p-2 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] rounded-lg text-[var(--color-text-primary)] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--color-bg-surface-2)] transition-colors"
                         >
                             <FaChevronLeft />
                         </button>
-                        <span className="px-4 py-2 bg-zinc-900 border border-white/10 rounded-lg text-white">
+                        <span className="px-4 py-2 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] rounded-lg text-[var(--color-text-primary)]">
                             Page {pagination.page}
                         </span>
                         <button
                             onClick={() => fetchQuotes(pagination.page + 1)}
                             disabled={!pagination.hasMore}
-                            className="p-2 bg-zinc-900 border border-white/10 rounded-lg text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-zinc-800 transition-colors"
+                            className="p-2 bg-[var(--color-bg-surface-2)] border border-[var(--color-border)] rounded-lg text-[var(--color-text-primary)] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--color-bg-surface-2)] transition-colors"
                         >
                             <FaChevronRight />
                         </button>

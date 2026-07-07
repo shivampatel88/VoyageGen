@@ -107,7 +107,7 @@ const PartnerDashboard: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="p-8 flex items-center justify-center h-full">
+            <div className="app-root min-h-screen p-8 flex items-center justify-center">
                 <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-500"></div>
             </div>
         );
@@ -115,7 +115,7 @@ const PartnerDashboard: React.FC = () => {
 
     if (!dashboardData) {
         return (
-            <div className="p-8">
+            <div className="app-root min-h-screen p-8">
                 <p className="text-red-400">Failed to load dashboard data. Please try again.</p>
             </div>
         );
@@ -133,62 +133,62 @@ const PartnerDashboard: React.FC = () => {
     const COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6'];
 
     return (
-        <div className="p-6 space-y-6">
+        <div className="app-root min-h-screen p-6 space-y-6">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Partner Dashboard</h1>
-                    <p className="text-gray-400 mt-1">Track your performance and manage your quotes</p>
+                    <h1 className="text-3xl font-bold" style={{ color: 'var(--color-text-primary)' }}>Partner Dashboard</h1>
+                    <p className="mt-1" style={{ color: 'var(--color-text-secondary)' }}>Track your performance and manage your quotes</p>
                 </div>
             </div>
 
             {/* Stats Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-5">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card-surface rounded-2xl p-5">
                     <div className="flex items-center gap-3 mb-3">
                         <div className="p-2 bg-blue-500/20 rounded-lg"><FaQuoteRight className="text-blue-400" /></div>
-                        <p className="text-gray-400 text-sm">Total Quotes</p>
+                        <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Total Quotes</p>
                     </div>
-                    <p className="text-2xl font-bold text-white">{stats.totalQuotes}</p>
+                    <p className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>{stats.totalQuotes}</p>
                 </motion.div>
 
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-5">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="card-surface rounded-2xl p-5">
                     <div className="flex items-center gap-3 mb-3">
                         <div className="p-2 bg-emerald-500/20 rounded-lg"><FaCheckCircle className="text-emerald-400" /></div>
-                        <p className="text-gray-400 text-sm">Accepted</p>
+                        <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Accepted</p>
                     </div>
-                    <p className="text-2xl font-bold text-white">{stats.acceptedQuotes}</p>
+                    <p className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>{stats.acceptedQuotes}</p>
                 </motion.div>
 
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-5">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="card-surface rounded-2xl p-5">
                     <div className="flex items-center gap-3 mb-3">
                         <div className="p-2 bg-purple-500/20 rounded-lg"><FaChartLine className="text-purple-400" /></div>
-                        <p className="text-gray-400 text-sm">Conversion</p>
+                        <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Conversion</p>
                     </div>
-                    <p className="text-2xl font-bold text-white">{stats.conversionRate}%</p>
+                    <p className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>{stats.conversionRate}%</p>
                 </motion.div>
 
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-5">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card-surface rounded-2xl p-5">
                     <div className="flex items-center gap-3 mb-3">
                         <div className="p-2 bg-amber-500/20 rounded-lg"><FaDollarSign className="text-amber-400" /></div>
-                        <p className="text-gray-400 text-sm">Revenue</p>
+                        <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Revenue</p>
                     </div>
-                    <p className="text-2xl font-bold text-white">₹{(stats.totalRevenue / 1000).toFixed(0)}k</p>
+                    <p className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>₹{(stats.totalRevenue / 1000).toFixed(0)}k</p>
                 </motion.div>
 
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-5">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="card-surface rounded-2xl p-5">
                     <div className="flex items-center gap-3 mb-3">
                         <div className="p-2 bg-pink-500/20 rounded-lg"><FaDollarSign className="text-pink-400" /></div>
-                        <p className="text-gray-400 text-sm">Avg Quote</p>
+                        <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Avg Quote</p>
                     </div>
-                    <p className="text-2xl font-bold text-white">₹{(stats.averageQuoteValue / 1000).toFixed(0)}k</p>
+                    <p className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>₹{(stats.averageQuoteValue / 1000).toFixed(0)}k</p>
                 </motion.div>
 
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-5">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="card-surface rounded-2xl p-5">
                     <div className="flex items-center gap-3 mb-3">
                         <div className="p-2 bg-cyan-500/20 rounded-lg"><FaEye className="text-cyan-400" /></div>
-                        <p className="text-gray-400 text-sm">Total Views</p>
+                        <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Total Views</p>
                     </div>
-                    <p className="text-2xl font-bold text-white">{stats.totalViews}</p>
+                    <p className="text-2xl font-bold" style={{ color: 'var(--color-text-primary)' }}>{stats.totalViews}</p>
                 </motion.div>
             </div>
 
@@ -196,8 +196,8 @@ const PartnerDashboard: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Status & Activity */}
                 <div className="space-y-6">
-                    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-6">
-                        <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="card-surface rounded-2xl p-6">
+                        <h3 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: 'var(--color-text-primary)' }}>
                             <FaChartLine className="text-emerald-400" />Quote Status
                         </h3>
                         <div className="h-48 relative mb-4">
@@ -216,8 +216,8 @@ const PartnerDashboard: React.FC = () => {
                                         ))}
                                     </Pie>
                                     <Tooltip
-                                        contentStyle={{ backgroundColor: '#18181b', border: '1px solid #3f3f46', borderRadius: '12px' }}
-                                        itemStyle={{ color: '#fff', fontSize: '12px' }}
+                                        contentStyle={{ backgroundColor: 'var(--color-bg-surface-2)', border: '1px solid var(--color-border)', borderRadius: '12px' }}
+                                        itemStyle={{ color: 'var(--color-text-primary)', fontSize: '12px' }}
                                     />
                                 </PieChart>
                             </ResponsiveContainer>
@@ -227,24 +227,24 @@ const PartnerDashboard: React.FC = () => {
                                 <div key={i} className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
                                         <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
-                                        <span className="text-gray-300 text-sm">{item.name.replace(/_/g, ' ')}</span>
+                                        <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>{item.name.replace(/_/g, ' ')}</span>
                                     </div>
-                                    <span className="text-white font-medium">{item.value}</span>
+                                    <span className="font-medium" style={{ color: 'var(--color-text-primary)' }}>{item.value}</span>
                                 </div>
                             ))}
                         </div>
                     </motion.div>
 
-                    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-6">
-                        <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="card-surface rounded-2xl p-6">
+                        <h3 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: 'var(--color-text-primary)' }}>
                             <FaCalendarAlt className="text-blue-400" />Recent Activity
                         </h3>
                         <div className="space-y-3 max-h-64 overflow-y-auto">
                             {recentActivity.length === 0 ? (
-                                <p className="text-gray-400 text-sm">No recent activity</p>
+                                <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>No recent activity</p>
                             ) : (
                                 recentActivity.map((activity, index) => (
-                                    <div key={index} className="flex items-start gap-3 p-3 bg-black/40 rounded-xl">
+                                    <div key={index} className="flex items-start gap-3 p-3 rounded-xl" style={{ backgroundColor: 'var(--color-bg-elevated)' }}>
                                         <div className={`p-2 rounded-lg ${getEngagementColor(activity.action)}`}>
                                             {activity.action === 'accepted' && <FaCheckCircle />}
                                             {activity.action === 'declined' && <FaArrowDown />}
@@ -252,7 +252,7 @@ const PartnerDashboard: React.FC = () => {
                                             {activity.action === 'created' && <FaQuoteRight />}
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="text-white text-sm font-medium truncate">{activity.title}</p>
+                                            <p className="text-sm font-medium truncate" style={{ color: 'var(--color-text-primary)' }}>{activity.title}</p>
                                             <p className={`text-xs ${getStatusColor(activity.status)}`}>
                                                 {activity.action} • ₹{(activity.amount / 1000).toFixed(0)}k
                                             </p>
@@ -266,22 +266,22 @@ const PartnerDashboard: React.FC = () => {
 
                 {/* Trends & Insights */}
                 <div className="space-y-6">
-                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-6">
-                        <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card-surface rounded-2xl p-6">
+                        <h3 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: 'var(--color-text-primary)' }}>
                             <FaChartLine className="text-purple-400" />6-Month Trend
                         </h3>
                         <div className="space-y-4">
                             {monthlyTrend.map((month, index) => (
                                 <div key={index} className="space-y-2">
                                     <div className="flex justify-between text-sm">
-                                        <span className="text-gray-400">{month.month}</span>
-                                        <span className="text-white">{month.quotes} quotes • ₹{(month.revenue / 1000).toFixed(0)}k</span>
+                                        <span style={{ color: 'var(--color-text-secondary)' }}>{month.month}</span>
+                                        <span style={{ color: 'var(--color-text-primary)' }}>{month.quotes} quotes • ₹{(month.revenue / 1000).toFixed(0)}k</span>
                                     </div>
                                     <div className="flex gap-2">
-                                        <div className="flex-1 h-2 bg-black/40 rounded-full overflow-hidden">
+                                        <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-bg-elevated)' }}>
                                             <div className="h-full bg-blue-500 rounded-full" style={{ width: `${(month.quotes / maxQuotes) * 100}%` }} />
                                         </div>
-                                        <div className="flex-1 h-2 bg-black/40 rounded-full overflow-hidden">
+                                        <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--color-bg-elevated)' }}>
                                             <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${(month.revenue / maxRevenue) * 100}%` }} />
                                         </div>
                                     </div>
@@ -291,12 +291,12 @@ const PartnerDashboard: React.FC = () => {
                     </motion.div>
 
                     {mostViewedQuote && (
-                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-6">
-                            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="card-surface rounded-2xl p-6">
+                            <h3 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: 'var(--color-text-primary)' }}>
                                 <FaEye className="text-cyan-400" />Most Viewed
                             </h3>
-                            <div className="p-4 bg-black/40 rounded-xl">
-                                <p className="text-white font-medium mb-2">{mostViewedQuote.title}</p>
+                            <div className="p-4 rounded-xl" style={{ backgroundColor: 'var(--color-bg-elevated)' }}>
+                                <p className="font-medium mb-2" style={{ color: 'var(--color-text-primary)' }}>{mostViewedQuote.title}</p>
                                 <div className="flex items-center gap-4 text-sm">
                                     <span className="text-cyan-400 flex items-center gap-1"><FaEye /> {mostViewedQuote.viewCount} views</span>
                                     <span className={getStatusColor(mostViewedQuote.status)}>{mostViewedQuote.status}</span>
@@ -307,17 +307,17 @@ const PartnerDashboard: React.FC = () => {
                     )}
 
                     {topDestination && (
-                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-zinc-900/80 border border-white/10 rounded-2xl p-6">
-                            <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="card-surface rounded-2xl p-6">
+                            <h3 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: 'var(--color-text-primary)' }}>
                                 <FaMapMarkerAlt className="text-amber-400" />Top Performer
                             </h3>
-                            <div className="p-4 bg-black/40 rounded-xl">
-                                <p className="text-white font-medium mb-3">{topDestination.title}</p>
+                            <div className="p-4 rounded-xl" style={{ backgroundColor: 'var(--color-bg-elevated)' }}>
+                                <p className="font-medium mb-3" style={{ color: 'var(--color-text-primary)' }}>{topDestination.title}</p>
                                 <div className="grid grid-cols-2 gap-3 text-sm">
-                                    <div className="flex items-center gap-2"><FaQuoteRight className="text-blue-400" /><span className="text-gray-400">{topDestination.quoteCount} quotes</span></div>
-                                    <div className="flex items-center gap-2"><FaCheckCircle className="text-emerald-400" /><span className="text-gray-400">{topDestination.acceptedCount} accepted</span></div>
-                                    <div className="flex items-center gap-2"><FaDollarSign className="text-amber-400" /><span className="text-gray-400">₹{(topDestination.revenue / 1000).toFixed(0)}k</span></div>
-                                    <div className="flex items-center gap-2"><FaEye className="text-cyan-400" /><span className="text-gray-400">{topDestination.views} views</span></div>
+                                    <div className="flex items-center gap-2"><FaQuoteRight className="text-blue-400" /><span style={{ color: 'var(--color-text-secondary)' }}>{topDestination.quoteCount} quotes</span></div>
+                                    <div className="flex items-center gap-2"><FaCheckCircle className="text-emerald-400" /><span style={{ color: 'var(--color-text-secondary)' }}>{topDestination.acceptedCount} accepted</span></div>
+                                    <div className="flex items-center gap-2"><FaDollarSign className="text-amber-400" /><span style={{ color: 'var(--color-text-secondary)' }}>₹{(topDestination.revenue / 1000).toFixed(0)}k</span></div>
+                                    <div className="flex items-center gap-2"><FaEye className="text-cyan-400" /><span style={{ color: 'var(--color-text-secondary)' }}>{topDestination.views} views</span></div>
                                 </div>
                             </div>
                         </motion.div>

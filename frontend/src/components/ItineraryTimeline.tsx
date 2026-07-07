@@ -39,7 +39,7 @@ const DAY_PALETTES = [
 // ── Shimmer skeleton (design-spells) ─────────────────────────────────────────
 const Shimmer: React.FC<{ className?: string }> = ({ className = '' }) => (
     <div
-        className={`relative overflow-hidden bg-zinc-800/60 ${className}`}
+        className={`relative overflow-hidden bg-[var(--color-bg-surface-2)]/60 ${className}`}
         style={{ '--shimmer-color': '#2a2a36' } as React.CSSProperties}
     >
         <div
@@ -121,8 +121,8 @@ const ItineraryTimeline: React.FC<Props> = ({
                     <h2 className="bg-gradient-to-r from-white via-emerald-100 to-cyan-100 bg-clip-text text-3xl font-serif font-bold text-transparent">
                         Day-by-Day Journey
                     </h2>
-                    <p className="mt-2 max-w-2xl text-sm text-white/50">
-                        Built for <span className="text-white">{destination}</span> with live destination photography and AI-crafted narrative.
+                    <p className="mt-2 max-w-2xl text-sm text-[var(--color-text-secondary)]">
+                        Built for <span className="text-[var(--color-text-primary)]">{destination}</span> with live destination photography and AI-crafted narrative.
                     </p>
                 </div>
 
@@ -163,7 +163,7 @@ const ItineraryTimeline: React.FC<Props> = ({
                                     <span className="text-base">{day.day}</span>
                                 </div>
 
-                                <div className={`overflow-hidden rounded-[28px] border ${palette.border} bg-zinc-900/80 backdrop-blur-xl shadow-[0_20px_64px_rgba(0,0,0,0.35)]`}>
+                                <div className={`overflow-hidden rounded-[28px] border ${palette.border} bg-[var(--color-bg-surface-2)]/80 backdrop-blur-xl shadow-[0_20px_64px_rgba(0,0,0,0.35)]`}>
 
                                     {/* Image section */}
                                     <div className="relative h-60 overflow-hidden">
@@ -198,11 +198,11 @@ const ItineraryTimeline: React.FC<Props> = ({
                                                 Day {day.day}
                                             </span>
                                             {isLivePhoto ? (
-                                                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70 backdrop-blur-md">
+                                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-base)]/40 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-secondary)] backdrop-blur-md">
                                                     <FaCamera className="text-sky-300" size={10} /> Live Photo
                                                 </span>
                                             ) : destVisual.source === 'curated' ? (
-                                                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70 backdrop-blur-md">
+                                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-base)]/40 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-text-secondary)] backdrop-blur-md">
                                                     <FaCheckCircle className="text-emerald-300" size={10} /> Verified Visual
                                                 </span>
                                             ) : null}
@@ -211,13 +211,13 @@ const ItineraryTimeline: React.FC<Props> = ({
                                         {/* Title overlay */}
                                         <div className="absolute bottom-4 left-4 right-4">
                                             {destVisual.category && !isLivePhoto && (
-                                                <div className={`mb-2 inline-flex items-center rounded-full border border-white/10 ${palette.soft} px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${palette.text}`}>
+                                                <div className={`mb-2 inline-flex items-center rounded-full border border-[var(--color-border)] ${palette.soft} px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${palette.text}`}>
                                                     {destVisual.category}
                                                 </div>
                                             )}
-                                            <h3 className="text-2xl font-bold text-white drop-shadow-lg">{day.title}</h3>
+                                            <h3 className="text-2xl font-bold text-[var(--color-text-primary)] drop-shadow-lg">{day.title}</h3>
                                             {day.highlight ? (
-                                                <p className="mt-2 max-w-3xl text-sm italic text-white/70 drop-shadow">
+                                                <p className="mt-2 max-w-3xl text-sm italic text-[var(--color-text-secondary)] drop-shadow">
                                                     "{day.highlight}"
                                                 </p>
                                             ) : null}
@@ -229,12 +229,12 @@ const ItineraryTimeline: React.FC<Props> = ({
 
                                         {/* Activities */}
                                         <div>
-                                            <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/35">
+                                            <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--color-text-muted)]">
                                                 <FaMapMarkerAlt className={palette.text} /> Activities
                                             </h4>
                                             <ul className="space-y-3">
                                                 {day.activities.map((activity, ai) => (
-                                                    <li key={`${activity}-${ai}`} className="flex items-start gap-3 text-sm text-gray-300">
+                                                    <li key={`${activity}-${ai}`} className="flex items-start gap-3 text-sm text-[var(--color-text-secondary)]">
                                                         <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${palette.accent} text-xs font-bold text-black`}>
                                                             {ai + 1}
                                                         </span>
@@ -248,12 +248,12 @@ const ItineraryTimeline: React.FC<Props> = ({
                                         <div className="space-y-4">
                                             {day.meals?.length ? (
                                                 <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-                                                    <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/35">
+                                                    <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--color-text-muted)]">
                                                         <FaUtensils className="text-amber-300" /> Meals
                                                     </h4>
                                                     <ul className="space-y-2">
                                                         {day.meals.map((meal, mi) => (
-                                                            <li key={`${meal}-${mi}`} className="text-sm text-gray-300 leading-5">
+                                                            <li key={`${meal}-${mi}`} className="text-sm text-[var(--color-text-secondary)] leading-5">
                                                                 {meal}
                                                             </li>
                                                         ))}
@@ -263,10 +263,10 @@ const ItineraryTimeline: React.FC<Props> = ({
 
                                             {day.accommodation ? (
                                                 <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-                                                    <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-white/35">
+                                                    <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--color-text-muted)]">
                                                         <FaStar className="text-yellow-300" /> Stay
                                                     </h4>
-                                                    <p className="text-sm leading-6 text-gray-300">{day.accommodation}</p>
+                                                    <p className="text-sm leading-6 text-[var(--color-text-secondary)]">{day.accommodation}</p>
                                                 </div>
                                             ) : null}
                                         </div>
@@ -279,7 +279,7 @@ const ItineraryTimeline: React.FC<Props> = ({
                                                 <FaLightbulb className={`${palette.text} mt-0.5 shrink-0`} />
                                                 <div>
                                                     <span className={`text-xs font-bold uppercase tracking-[0.2em] ${palette.text}`}>Pro Tip</span>
-                                                    <p className="mt-1 text-sm leading-6 text-gray-300">{day.tips}</p>
+                                                    <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">{day.tips}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -296,7 +296,7 @@ const ItineraryTimeline: React.FC<Props> = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: days.length * 0.09 + 0.3 }}
-                className="mt-10 flex items-center justify-center gap-3 text-sm text-white/30"
+                className="mt-10 flex items-center justify-center gap-3 text-sm text-[var(--color-text-muted)]"
             >
                 <div className="h-px flex-1 bg-white/6" />
                 <span className="px-4">Styled by VoyageGen AI · Live photography from Pexels</span>

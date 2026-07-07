@@ -7,6 +7,7 @@ import QuoteCard from '../../components/agent/QuoteCard';
 import EmptyState from '../../components/agent/EmptyState';
 import LoadingState from '../../components/agent/LoadingState';
 import { toast } from 'react-hot-toast';
+import { getToastStyle } from '../../utils/theme';
 import { generateQuotePDF } from '../../utils/quotePdfUtils';
 
 const QuotesList: React.FC = () => {
@@ -37,7 +38,7 @@ const QuotesList: React.FC = () => {
             case 'green': return { bg: 'bg-green-500/10', text: 'text-green-500', border: 'border-green-500/30' };
             case 'amber': return { bg: 'bg-amber-500/10', text: 'text-amber-500', border: 'border-amber-500/30' };
             case 'red': return { bg: 'bg-red-500/10', text: 'text-red-500', border: 'border-red-500/30' };
-            default: return { bg: 'bg-gray-500/10', text: 'text-gray-500', border: 'border-gray-500/30' };
+            default: return { bg: 'bg-gray-500/10', text: 'text-[var(--color-text-muted)]', border: 'border-gray-500/30' };
         }
     };
 
@@ -124,6 +125,7 @@ const QuotesList: React.FC = () => {
                         icon: '👁️',
                         duration: 4000,
                         position: 'top-right',
+                        style: getToastStyle(),
                     });
                 }
             } catch (error) {
@@ -375,14 +377,14 @@ const QuotesList: React.FC = () => {
     if (loading) return <LoadingState />;
 
     return (
-        <div className="min-h-screen bg-black text-white font-sans selection:bg-emerald-500 selection:text-white">
+        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)] font-sans selection:bg-emerald-500 selection:text-[var(--color-text-primary)]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
                     <div>
                         <h1 className="text-4xl font-serif font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent mb-2">
                             Generated Quotes
                         </h1>
-                        <p className="text-gray-400">Manage and share your travel quotations</p>
+                        <p className="text-[var(--color-text-secondary)]">Manage and share your travel quotations</p>
                     </div>
 
                     <div className="flex items-center gap-4">

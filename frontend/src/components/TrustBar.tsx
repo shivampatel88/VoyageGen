@@ -54,10 +54,10 @@ const TrustBar: React.FC = () => {
                         <FaBuilding className="text-xl text-emerald-400" />
                     </div>
                     <div>
-                        <div className="text-2xl font-black text-white tracking-tight">
+                        <div className="text-2xl font-black text-[var(--color-text-primary)] tracking-tight">
                             <NumberCounter n={40} inView={inView} />+
                         </div>
-                        <div className="text-xs text-white/50 uppercase tracking-widest">Premium Partners</div>
+                        <div className="text-xs text-[var(--color-text-muted)] uppercase tracking-widest">Premium Partners</div>
                     </div>
                 </div>
 
@@ -68,10 +68,10 @@ const TrustBar: React.FC = () => {
                         <FaGlobe className="text-xl text-emerald-400" />
                     </div>
                     <div>
-                        <div className="text-2xl font-black text-white tracking-tight">
+                        <div className="text-2xl font-black text-[var(--color-text-primary)] tracking-tight">
                             <NumberCounter n={190} inView={inView} />+
                         </div>
-                        <div className="text-xs text-white/50 uppercase tracking-widest">Countries</div>
+                        <div className="text-xs text-[var(--color-text-muted)] uppercase tracking-widest">Countries</div>
                     </div>
                 </div>
 
@@ -82,10 +82,10 @@ const TrustBar: React.FC = () => {
                         <FaUsers className="text-xl text-emerald-400" />
                     </div>
                     <div>
-                        <div className="text-2xl font-black text-white tracking-tight">
+                        <div className="text-2xl font-black text-[var(--color-text-primary)] tracking-tight">
                             <NumberCounter n={10000} inView={inView} />+
                         </div>
-                        <div className="text-xs text-white/50 uppercase tracking-widest">Itineraries</div>
+                        <div className="text-xs text-[var(--color-text-muted)] uppercase tracking-widest">Itineraries</div>
                     </div>
                 </div>
 
@@ -96,10 +96,10 @@ const TrustBar: React.FC = () => {
                         <FaStar className="text-xl text-emerald-400" />
                     </div>
                     <div>
-                        <div className="text-2xl font-black text-white tracking-tight flex items-baseline">
+                        <div className="text-2xl font-black text-[var(--color-text-primary)] tracking-tight flex items-baseline">
                             <FloatNumberCounter n={4.9} inView={inView} /><span className="text-lg text-emerald-400 ml-1">★</span>
                         </div>
-                        <div className="text-xs text-white/50 uppercase tracking-widest">User Rating</div>
+                        <div className="text-xs text-[var(--color-text-muted)] uppercase tracking-widest">User Rating</div>
                     </div>
                 </div>
 

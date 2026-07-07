@@ -54,23 +54,23 @@ const AgentAnalytics = () => {
   }, [token]);
 
   if (loading) return (
-    <div className="min-h-screen bg-black flex items-center justify-center">
+    <div className="min-h-screen flex items-center justify-center">
       <div className="text-center">
         <FaSpinner className="animate-spin text-4xl text-emerald-400 mx-auto mb-4" />
-        <div className="text-white text-xl font-medium">Analyzing your performance...</div>
-        <div className="text-gray-400 text-sm mt-2">Calculating travel insights</div>
+        <div className="text-[var(--color-text-primary)] text-xl font-medium">Analyzing your performance...</div>
+        <div className="text-[var(--color-text-secondary)] text-sm mt-2">Calculating travel insights</div>
       </div>
     </div>
   );
 
   if (error) return (
-    <div className="min-h-screen bg-black flex items-center justify-center text-red-400 font-bold">
+    <div className="min-h-screen flex items-center justify-center text-red-500 font-bold">
       {error}
     </div>
   );
 
   if (!analytics) return (
-    <div className="min-h-screen bg-black flex items-center justify-center text-gray-500 font-medium">
+    <div className="min-h-screen flex items-center justify-center text-[var(--color-text-secondary)] font-medium">
       No data yet — start creating quotes to unlock insights
     </div>
   );
@@ -107,20 +107,20 @@ const AgentAnalytics = () => {
   const periodProfit = filteredData.reduce((sum, d) => sum + (d.profit || 0), 0);
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-emerald-500 selection:text-white pb-20">
+    <div className="min-h-screen pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-4xl font-serif font-bold bg-gradient-to-r from-white to-gray-500 bg-clip-text text-transparent mb-2">
+            <h1 className="text-4xl font-serif font-bold text-[var(--color-text-primary)] mb-2">
               Business Intelligence
             </h1>
-            <p className="text-gray-400">Comprehensive overview of your sales funnel and margins</p>
+            <p className="text-[var(--color-text-secondary)]">Comprehensive overview of your sales funnel and margins</p>
           </div>
-          <div className="bg-zinc-900/80 border border-white/5 rounded-xl px-4 py-2 flex items-center gap-3">
+          <div className="card-surface px-4 py-2 flex items-center gap-3">
             <div className="text-right">
-              <p className="text-[10px] text-gray-500 uppercase tracking-widest font-black">Net Margin</p>
+              <p className="text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest font-black">Net Margin</p>
               <p className="text-xl font-bold text-emerald-400">{marginPercentage}%</p>
             </div>
           </div>
@@ -129,9 +129,9 @@ const AgentAnalytics = () => {
         {/* Top Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {[
-                { label: 'Revenue', value: `₹${stats.totalRevenue.toLocaleString()}`, color: 'text-white', info: 'Gross value of all accepted quotes' },
+                { label: 'Revenue', value: `₹${stats.totalRevenue.toLocaleString()}`, color: 'text-[var(--color-text-primary)]', info: 'Gross value of all accepted quotes' },
                 { label: 'Total Profit', value: `₹${stats.totalProfit.toLocaleString()}`, color: 'text-emerald-400', info: 'Earnings after net costs (Final - Net)' },
-                { label: 'Avg Value', value: `₹${Math.round(stats.avgQuoteValue).toLocaleString()}`, color: 'text-white', info: 'Average revenue per accepted quote' },
+                { label: 'Avg Value', value: `₹${Math.round(stats.avgQuoteValue).toLocaleString()}`, color: 'text-[var(--color-text-primary)]', info: 'Average revenue per accepted quote' },
                 { label: 'Views', value: viewsCount, color: 'text-blue-400', info: 'Total unique quote views by customers' },
                 { label: 'Conversion', value: `${conversionRate}%`, color: 'text-amber-400', info: 'Accepted vs Total Created' },
             ].map((item, i) => (
@@ -140,22 +140,22 @@ const AgentAnalytics = () => {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.1 }}
-                    className="relative bg-zinc-900/40 border border-white/10 rounded-2xl p-5 group hover:bg-zinc-900/60 transition-all"
+                    className="relative bg-[var(--color-bg-surface-2)]/40 border border-[var(--color-border)] rounded-2xl p-5 group hover:bg-[var(--color-bg-surface-2)]/60 transition-all"
                 >
                     <div
-                        className="absolute top-4 right-4 text-gray-600 hover:text-white transition-colors cursor-pointer"
+                        className="absolute top-4 right-4 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
                         onMouseEnter={() => setHoveredIndex(i)}
                         onMouseLeave={() => setHoveredIndex(null)}
                     >
                         <FaInfoCircle size={14} />
                         {hoveredIndex === i && (
-                            <div className="absolute right-0 top-6 w-48 text-[10px] text-white bg-zinc-800 border border-white/10 rounded-lg p-3 shadow-2xl z-50 leading-relaxed font-medium">
+                            <div className="absolute right-0 top-6 w-48 text-[10px] text-[var(--color-text-primary)] card-surface p-3 shadow-2xl z-50 leading-relaxed font-medium">
                                 {item.info}
                             </div>
                         )}
                     </div>
-                    <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest mb-1">{item.label}</p>
-                    <p className={`text-2xl font-bold ${item.color}`}>{item.value}</p>
+                    <p className="text-[10px] text-[var(--color-text-secondary)] font-black uppercase tracking-widest mb-1">{item.label}</p>
+                    <p className={`text-2xl font-bold ${item.color.includes('text-[var(--color-text-primary)]') ? 'text-[var(--color-text-primary)]' : item.color}`}>{item.value}</p>
                 </motion.div>
             ))}
         </div>
@@ -164,7 +164,7 @@ const AgentAnalytics = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
           {/* Conversion Funnel */}
-          <div className="lg:col-span-2 bg-zinc-900/40 border border-white/10 rounded-3xl p-8">
+          <div className="lg:col-span-2 card-surface p-8">
             <div className="flex items-center gap-3 mb-8">
                 <div className="p-2 bg-emerald-500/10 rounded-lg">
                     <FaChartLine className="text-emerald-500" />
@@ -189,25 +189,25 @@ const AgentAnalytics = () => {
                       ))}
                     </Pie>
                     <Tooltip 
-                        contentStyle={{ backgroundColor: '#18181b', border: '1px solid #3f3f46', borderRadius: '12px' }}
-                        itemStyle={{ color: '#fff', fontSize: '12px' }}
+                        contentStyle={{ backgroundColor: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: '12px' }}
+                        itemStyle={{ color: 'var(--color-text-primary)', fontSize: '12px' }}
                     />
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-gray-500 text-[10px] font-black uppercase tracking-widest">Total</span>
-                    <span className="text-3xl font-bold">{totalQuotes}</span>
+                    <span className="text-[var(--color-text-secondary)] text-[10px] font-black uppercase tracking-widest">Total</span>
+                    <span className="text-3xl font-bold text-[var(--color-text-primary)]">{totalQuotes}</span>
                 </div>
               </div>
 
               <div className="space-y-3">
                 {funnelData.map((item, i) => (
-                  <div key={i} className="group flex justify-between items-center bg-white/5 hover:bg-white/10 transition-colors px-5 py-3 rounded-2xl border border-white/5">
+                  <div key={i} className="group flex justify-between items-center card-surface p-3 transition-colors">
                     <div className="flex items-center gap-3">
                         <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
-                        <span className="text-xs font-bold text-gray-300 uppercase tracking-wider">{item.name}</span>
+                        <span className="text-xs font-bold text-[var(--color-text-secondary)] uppercase tracking-wider">{item.name}</span>
                     </div>
-                    <span className="font-bold text-emerald-400 tabular-nums">{item.value}</span>
+                    <span className="font-bold text-emerald-500 tabular-nums">{item.value}</span>
                   </div>
                 ))}
               </div>
@@ -215,37 +215,37 @@ const AgentAnalytics = () => {
           </div>
 
           {/* Response Time Card */}
-          <div className="bg-zinc-900/40 border border-white/10 rounded-3xl p-8 flex flex-col items-center justify-center text-center">
+          <div className="card-surface p-8 flex flex-col items-center justify-center text-center">
               <div className="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-6">
                 <div className="w-8 h-8 rounded-full border-2 border-blue-500 animate-pulse" />
               </div>
-              <h3 className="text-gray-500 text-[10px] font-black uppercase tracking-widest mb-2">Avg Interaction Time</h3>
-              <p className="text-4xl font-bold text-white">
+              <h3 className="text-[var(--color-text-secondary)] text-[10px] font-black uppercase tracking-widest mb-2">Avg Interaction Time</h3>
+              <p className="text-4xl font-bold text-[var(--color-text-primary)]">
                 {avgResponseTime
                   ? avgResponseTime < 3600000
                     ? Math.round(avgResponseTime / 60000) + 'm'
                     : (avgResponseTime / 3600000).toFixed(1) + 'h'
                   : 'N/A'}
               </p>
-              <p className="text-gray-600 text-[10px] mt-4 max-w-[150px]">Time from quote creation to user's first view</p>
+              <p className="text-[var(--color-text-secondary)] text-[10px] mt-4 max-w-[150px]">Time from quote creation to user's first view</p>
           </div>
         </div>
 
         {/* Revenue vs Profit Chart */}
-        <div className="bg-zinc-900/40 border border-white/10 rounded-3xl p-8">
+        <div className="card-surface p-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
             <div>
-                <h3 className="text-xl font-bold mb-1">Growth & Profitability</h3>
-                <p className="text-xs text-gray-500">Visualizing margin health over time</p>
+                <h3 className="text-xl font-bold mb-1 text-[var(--color-text-primary)]">Growth & Profitability</h3>
+                <p className="text-xs text-[var(--color-text-secondary)]">Visualizing margin health over time</p>
             </div>
 
-            <div className="flex bg-black p-1 rounded-xl border border-white/5">
+            <div className="flex p-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-base)]">
               {[7, 15, 30].map((r) => (
                 <button
                   key={r}
                   onClick={() => setRange(r)}
                   className={`px-4 py-1.5 rounded-lg text-[10px] font-black transition-all ${
-                    range === r ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/20' : 'text-gray-500 hover:text-white'
+                    range === r ? 'bg-emerald-500 text-[var(--color-text-primary)] shadow-lg shadow-emerald-500/20' : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                   }`}
                 >
                   {r}D
@@ -281,8 +281,8 @@ const AgentAnalytics = () => {
                     }}
                 />
                 <Tooltip 
-                    contentStyle={{ backgroundColor: '#18181b', border: '1px solid #3f3f46', borderRadius: '12px' }}
-                    labelStyle={{ color: '#71717a', fontSize: '10px', marginBottom: '4px' }}
+                    contentStyle={{ backgroundColor: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: '12px' }}
+                    labelStyle={{ color: 'var(--color-text-secondary)', fontSize: '10px', marginBottom: '4px' }}
                     formatter={(value: number, name: string) => {
                         const formattedValue = `₹${Math.round(value).toLocaleString()}`;
                         return [formattedValue, name];
@@ -311,34 +311,34 @@ const AgentAnalytics = () => {
             </ResponsiveContainer>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-white/5 flex justify-between items-center">
+          <div className="mt-8 pt-6 border-t border-[var(--color-border)] flex justify-between items-center">
             <div className="flex items-center gap-2">
                 <FaIndianRupeeSign className="text-emerald-500" size={12}/>
-                <span className="text-sm font-bold">₹{periodProfit.toLocaleString()}</span>
-                <span className="text-[10px] text-gray-500 uppercase font-black">Estimated Period Profit</span>
+                <span className="text-sm font-bold text-[var(--color-text-primary)]">₹{periodProfit.toLocaleString()}</span>
+                <span className="text-[10px] text-[var(--color-text-secondary)] uppercase font-black">Estimated Period Profit</span>
             </div>
           </div>
         </div>
 
         {/* Top Destinations Table */}
-        <div className="bg-zinc-900/40 border border-white/10 rounded-3xl p-8">
+        <div className="card-surface p-8">
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-xl font-bold">Market Performance</h3>
-            <span className="text-[10px] bg-white/5 border border-white/10 px-3 py-1 rounded-full text-gray-400 font-black tracking-widest uppercase">Destinations</span>
+            <h3 className="text-xl font-bold text-[var(--color-text-primary)]">Market Performance</h3>
+            <span className="text-[10px] border border-[var(--color-border)] px-3 py-1 rounded-full text-[var(--color-text-secondary)] font-black tracking-widest uppercase">Destinations</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {topDestinations.map((d, i) => (
-              <div key={i} className="p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-emerald-500/20 transition-all group">
-                <p className="text-xs text-gray-500 font-black uppercase tracking-widest mb-3">{d._id}</p>
+              <div key={i} className="p-5 card-surface transition-all group hover:border-emerald-500/30">
+                <p className="text-xs text-[var(--color-text-secondary)] font-black uppercase tracking-widest mb-3">{d._id}</p>
                 <div className="flex justify-between items-end">
                     <div>
-                        <p className="text-[10px] text-gray-600 uppercase font-bold">Revenue</p>
-                        <p className="text-sm font-bold text-gray-300">₹{d.revenue.toLocaleString()}</p>
+                        <p className="text-[10px] text-[var(--color-text-secondary)] uppercase font-bold">Revenue</p>
+                        <p className="text-sm font-bold text-[var(--color-text-primary)]">₹{d.revenue.toLocaleString()}</p>
                     </div>
                     <div className="text-right">
                         <p className="text-[10px] text-emerald-500 uppercase font-black">Profit</p>
-                        <p className="text-xl font-bold text-emerald-400">₹{d.profit.toLocaleString()}</p>
+                        <p className="text-xl font-bold text-emerald-500">₹{d.profit.toLocaleString()}</p>
                     </div>
                 </div>
               </div>

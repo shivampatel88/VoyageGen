@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 const BentoGrid: React.FC = () => {
     return (
-        <section className="py-32 bg-black text-white relative overflow-hidden">
+        <section className="py-32 bg-[var(--color-bg-base)] text-[var(--color-text-primary)] relative overflow-hidden">
             {/* Background Glows */}
             <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-emerald-900/20 rounded-full blur-[120px] pointer-events-none" />
             <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-blue-900/20 rounded-full blur-[120px] pointer-events-none" />
@@ -15,7 +15,7 @@ const BentoGrid: React.FC = () => {
                     <h2 className="text-5xl md:text-7xl font-medium mb-6">
                         Why Choose <span className="italic font-serif text-emerald-200">VoyageGen</span>?
                     </h2>
-                    <p className="text-xl text-gray-400 max-w-2xl mx-auto font-light">
+                    <p className="text-xl text-[var(--color-text-secondary)] max-w-2xl mx-auto font-light">
                         We combine cutting-edge AI with human curation to deliver travel experiences that are simply unmatched.
                     </p>
                 </div>
@@ -30,11 +30,11 @@ const BentoGrid: React.FC = () => {
                         <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                         <div className="relative z-10">
-                            <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center mb-8 text-emerald-400 text-2xl group-hover:scale-110 transition-transform duration-300">
+                            <div className="w-14 h-14 bg-white/5 border border-[var(--color-border)] rounded-2xl flex items-center justify-center mb-8 text-emerald-400 text-2xl group-hover:scale-110 transition-transform duration-300">
                                 <FaRobot />
                             </div>
                             <h3 className="text-3xl font-medium mb-4">AI-Powered Precision</h3>
-                            <p className="text-gray-400 text-lg leading-relaxed max-w-sm">
+                            <p className="text-[var(--color-text-secondary)] text-lg leading-relaxed max-w-sm">
                                 Our algorithms analyze millions of data points to craft itineraries that perfectly match your style, budget, and pace.
                             </p>
                         </div>
@@ -59,7 +59,7 @@ const BentoGrid: React.FC = () => {
                     >
                         <FaGlobeAmericas className="text-4xl text-blue-400 mb-6 group-hover:rotate-12 transition-transform duration-500" />
                         <h3 className="text-xl font-medium mb-2">Global Access</h3>
-                        <p className="text-sm text-gray-400">Exclusive entry to 190+ countries.</p>
+                        <p className="text-sm text-[var(--color-text-secondary)]">Exclusive entry to 190+ countries.</p>
                     </motion.div>
 
                     {/* Medium Card 2 - Security */}
@@ -69,7 +69,7 @@ const BentoGrid: React.FC = () => {
                     >
                         <FaShieldAlt className="text-4xl text-purple-400 mb-6 group-hover:scale-110 transition-transform duration-500" />
                         <h3 className="text-xl font-medium mb-2">Secure & Safe</h3>
-                        <p className="text-sm text-gray-400">Bank-grade encryption for peace of mind.</p>
+                        <p className="text-sm text-[var(--color-text-secondary)]">Bank-grade encryption for peace of mind.</p>
                     </motion.div>
 
                     {/* Wide Card - Stays */}
@@ -81,7 +81,7 @@ const BentoGrid: React.FC = () => {
 
                         <div className="flex-1 relative z-10">
                             <h3 className="text-2xl font-medium mb-2">Premium Accommodations</h3>
-                            <p className="text-gray-400 text-sm">
+                            <p className="text-[var(--color-text-secondary)] text-sm">
                                 From 5-star hotels to hidden boutique villas, we find the best places to rest.
                             </p>
                         </div>

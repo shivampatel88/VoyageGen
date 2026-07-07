@@ -71,11 +71,11 @@ const TravelerQuotes: React.FC = () => {
 
     const getStatusTheme = (status: string) => {
         switch (status) {
-            case 'Not Viewed': return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
+            case 'Not Viewed': return 'bg-gray-500/20 text-[var(--color-text-secondary)] border-gray-500/30';
             case 'Viewed': return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
             case 'Accepted': return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
             case 'Declined': return 'bg-red-500/20 text-red-400 border-red-500/30';
-            default: return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
+            default: return 'bg-gray-500/20 text-[var(--color-text-secondary)] border-gray-500/30';
         }
     };
 
@@ -119,18 +119,18 @@ const TravelerQuotes: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center">
+            <div className="min-h-screen bg-[var(--color-bg-base)] flex items-center justify-center">
                 <div className="text-center">
                     <FaSpinner className="animate-spin text-4xl text-blue-400 mx-auto mb-4" />
-                    <div className="text-white text-xl font-medium">Loading your quotes...</div>
-                    <div className="text-gray-400 text-sm mt-2">Fetching your travel quotations</div>
+                    <div className="text-[var(--color-text-primary)] text-xl font-medium">Loading your quotes...</div>
+                    <div className="text-[var(--color-text-secondary)] text-sm mt-2">Fetching your travel quotations</div>
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-black text-white">
+        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 {/* Header */}
                 <motion.div
@@ -143,7 +143,7 @@ const TravelerQuotes: React.FC = () => {
                             <h1 className="text-4xl font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent mb-2">
                                 {requirementId ? 'Specific Travel Quotes' : 'My Travel Quotes'}
                             </h1>
-                            <p className="text-gray-400 text-lg">
+                            <p className="text-[var(--color-text-secondary)] text-lg">
                                 {requirementId ? 'Viewing quotes for a specific requirement' : 'View and manage your travel quotations'}
                             </p>
                             {requirementId && (
@@ -161,7 +161,7 @@ const TravelerQuotes: React.FC = () => {
                             <select
                                 value={selectedRequirement}
                                 onChange={(e) => handleRequirementChange(e.target.value)}
-                                className="bg-zinc-800 text-white border border-zinc-700 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none cursor-pointer"
+                                className="bg-[var(--color-bg-surface-2)] text-[var(--color-text-primary)] border border-zinc-700 rounded-lg px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none cursor-pointer"
                             >
                                 <option value="">All Requirements</option>
                                 {requirements.map((req) => (
@@ -170,7 +170,7 @@ const TravelerQuotes: React.FC = () => {
                                     </option>
                                 ))}
                             </select>
-                            <FaChevronDown className="absolute right-3 top-3 text-gray-400 pointer-events-none" size={14} />
+                            <FaChevronDown className="absolute right-3 top-3 text-[var(--color-text-secondary)] pointer-events-none" size={14} />
                         </div>
                     </div>
                 </motion.div>
@@ -184,7 +184,7 @@ const TravelerQuotes: React.FC = () => {
                 >
                     <Link
                         to="/traveler/plan-journey"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 text-white font-medium rounded-xl hover:bg-blue-600 transition-colors"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 text-[var(--color-text-primary)] font-medium rounded-xl hover:bg-blue-600 transition-colors"
                     >
                         Plan New Journey
                     </Link>
@@ -200,14 +200,14 @@ const TravelerQuotes: React.FC = () => {
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            className="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/50 rounded-2xl p-12 text-center"
+                            className="bg-[var(--color-bg-surface-2)]/60 backdrop-blur-xl border border-zinc-800/50 rounded-2xl p-12 text-center"
                         >
                             <FaMoneyBillWave className="text-6xl text-gray-600 mx-auto mb-4" />
-                            <h3 className="text-xl font-semibold text-gray-300 mb-2">No quotes yet</h3>
-                            <p className="text-gray-500 mb-6">Your travel quotes will appear here once agents create them</p>
+                            <h3 className="text-xl font-semibold text-[var(--color-text-secondary)] mb-2">No quotes yet</h3>
+                            <p className="text-[var(--color-text-muted)] mb-6">Your travel quotes will appear here once agents create them</p>
                             {/* <Link
                                 to="/traveler/plan-journey"
-                                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 text-white font-medium rounded-xl hover:bg-blue-600 transition-colors"
+                                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 text-[var(--color-text-primary)] font-medium rounded-xl hover:bg-blue-600 transition-colors"
                             >
                                 Plan Your First Journey
                             </Link> */}
@@ -221,7 +221,7 @@ const TravelerQuotes: React.FC = () => {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.3 + index * 0.1 }}
                                 >
-                                    <div className="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/50 rounded-2xl p-8 hover:border-blue-500/30 transition-all duration-300">
+                                    <div className="bg-[var(--color-bg-surface-2)]/60 backdrop-blur-xl border border-zinc-800/50 rounded-2xl p-8 hover:border-blue-500/30 transition-all duration-300">
                                         <div className="flex justify-between items-start mb-6">
                                             <div className="flex-1">
                                                 <div className="flex items-center gap-4 mb-3">
@@ -229,53 +229,53 @@ const TravelerQuotes: React.FC = () => {
                                                         <FaMapMarkerAlt className="text-blue-400 text-lg" />
                                                     </div>
                                                     <div>
-                                                        <h3 className="text-2xl font-bold text-white">
+                                                        <h3 className="text-2xl font-bold text-[var(--color-text-primary)]">
                                                             {quote.requirementId?.destination || 'Unknown Destination'}
                                                         </h3>
-                                                        <p className="text-gray-400">{quote.requirementId?.tripType || 'Trip Type'}</p>
+                                                        <p className="text-[var(--color-text-secondary)]">{quote.requirementId?.tripType || 'Trip Type'}</p>
                                                     </div>
                                                 </div>
                                                 
                                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                                                    <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-lg">
+                                                    <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-lg">
                                                         <FaUsers className="text-blue-400 text-sm" />
-                                                        <span className="text-sm text-gray-300">
+                                                        <span className="text-sm text-[var(--color-text-secondary)]">
                                                             {quote.requirementId?.pax?.adults || 0} Adults
                                                             {quote.requirementId?.pax?.children > 0 && `, ${quote.requirementId?.pax?.children} Children`}
                                                         </span>
                                                     </div>
-                                                    <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-lg">
+                                                    <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-lg">
                                                         <FaCalendarAlt className="text-blue-400 text-sm" />
-                                                        <span className="text-sm text-gray-300">{quote.requirementId?.duration || 0} Days</span>
+                                                        <span className="text-sm text-[var(--color-text-secondary)]">{quote.requirementId?.duration || 0} Days</span>
                                                     </div>
-                                                    <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-lg">
+                                                    <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-lg">
                                                         <FaMoneyBillWave className="text-blue-400 text-sm" />
-                                                        <span className="text-sm text-gray-300">
+                                                        <span className="text-sm text-[var(--color-text-secondary)]">
                                                             ₹{quote.costs?.final?.toLocaleString() || 'Not specified'}
                                                         </span>
                                                     </div>
-                                                    <div className="flex items-center gap-2 bg-zinc-800/30 px-3 py-2 rounded-lg">
+                                                    <div className="flex items-center gap-2 bg-[var(--color-bg-surface-2)]/30 px-3 py-2 rounded-lg">
                                                         <FaEye className="text-blue-400 text-sm" />
-                                                        <span className="text-sm text-gray-300">{quote.viewCount || 0} Views</span>
+                                                        <span className="text-sm text-[var(--color-text-secondary)]">{quote.viewCount || 0} Views</span>
                                                     </div>
                                                 </div>
 
                                                 {/* Quote Details */}
-                                                <div className="bg-zinc-800/30 rounded-xl p-4 mb-4">
+                                                <div className="bg-[var(--color-bg-surface-2)]/30 rounded-xl p-4 mb-4">
                                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                                                         <div>
-                                                            <span className="text-gray-500">Quote ID:</span>
-                                                            <span className="text-gray-300 ml-2 font-mono">#{quote._id}</span>
+                                                            <span className="text-[var(--color-text-muted)]">Quote ID:</span>
+                                                            <span className="text-[var(--color-text-secondary)] ml-2 font-mono">#{quote._id}</span>
                                                         </div>
                                                         <div>
-                                                            <span className="text-gray-500">Created:</span>
-                                                            <span className="text-gray-300 ml-2">
+                                                            <span className="text-[var(--color-text-muted)]">Created:</span>
+                                                            <span className="text-[var(--color-text-secondary)] ml-2">
                                                                 {new Date(quote.createdAt).toLocaleDateString()}
                                                             </span>
                                                         </div>
                                                         <div>
-                                                            <span className="text-gray-500">Partner:</span>
-                                                            <span className="text-gray-300 ml-2">
+                                                            <span className="text-[var(--color-text-muted)]">Partner:</span>
+                                                            <span className="text-[var(--color-text-secondary)] ml-2">
                                                                 {quote.partnerId?.name || 'Travel Partner'}
                                                             </span>
                                                         </div>
@@ -292,7 +292,7 @@ const TravelerQuotes: React.FC = () => {
                                                     <Link
                                                         to={`/quote/view/${quote.shareToken}`}
                                                         target="_blank"
-                                                        className="px-4 py-2 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition-colors flex items-center gap-2"
+                                                        className="px-4 py-2 bg-blue-500 text-[var(--color-text-primary)] font-medium rounded-lg hover:bg-blue-600 transition-colors flex items-center gap-2"
                                                     >
                                                         <FaExternalLinkAlt size={14} />
                                                         View Quote
@@ -304,14 +304,14 @@ const TravelerQuotes: React.FC = () => {
                                         {/* Action Buttons */}
                                         <div className="border-t border-zinc-800/50 pt-4">
                                             <div className="flex flex-wrap gap-3">
-                                                {/* <button className="px-4 py-2 bg-zinc-800 text-gray-300 font-medium rounded-lg hover:bg-zinc-700 transition-colors flex items-center gap-2">
+                                                {/* <button className="px-4 py-2 bg-[var(--color-bg-surface-2)] text-[var(--color-text-secondary)] font-medium rounded-lg hover:bg-zinc-700 transition-colors flex items-center gap-2">
                                                     <FaShare size={14} />
                                                     Share
                                                 </button> */}
                                                 <button 
                                                     onClick={() => handleDownloadPdf(quote)}
                                                     disabled={downloadingQuoteId === quote._id}
-                                                    className="px-4 py-2 bg-zinc-800 text-gray-300 font-medium rounded-lg hover:bg-zinc-700 transition-colors flex items-center gap-2 disabled:opacity-50"
+                                                    className="px-4 py-2 bg-[var(--color-bg-surface-2)] text-[var(--color-text-secondary)] font-medium rounded-lg hover:bg-zinc-700 transition-colors flex items-center gap-2 disabled:opacity-50"
                                                 >
                                                     {downloadingQuoteId === quote._id ? <FaSpinner className="animate-spin" /> : <FaDownload size={14} />}
                                                     Download PDF

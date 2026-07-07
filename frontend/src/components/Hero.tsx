@@ -192,7 +192,7 @@ const Hero: React.FC = () => {
             <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none" />
 
             {/* Glowing vignette to create depth (Cockpit window edge sensation) */}
-            <div className="absolute inset-0 z-0 pointer-events-none shadow-[inset_0_0_150px_rgba(0,0,0,0.9)]" />
+            <div className="absolute inset-0 z-0 pointer-events-none" style={{ boxShadow: 'inset 0 0 150px var(--color-vignette)' }} />
             
             {/* Main Content */}
             <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center pt-20">
@@ -206,13 +206,13 @@ const Hero: React.FC = () => {
                 </div>
 
                 {/* Staggered 3D Heading */}
-                <h1 ref={textRef} className="transform-3d text-5xl sm:text-7xl lg:text-8xl font-black text-white leading-tight tracking-tight drop-shadow-2xl">
+                <h1 ref={textRef} className="transform-3d text-5xl sm:text-7xl lg:text-8xl font-black text-[var(--color-text-primary)] leading-tight tracking-tight drop-shadow-2xl">
                     Design the Ultimate <br className="hidden md:block"/>
                     Journey to <span className="shimmer-text">Tomorrow</span>
                 </h1>
 
                 {/* Subtext and Typewriter */}
-                <div ref={subTextRef} className="mt-8 text-lg sm:text-xl md:text-2xl text-white/70 max-w-3xl font-light leading-relaxed">
+                <div ref={subTextRef} className="mt-8 text-lg sm:text-xl md:text-2xl text-[var(--color-text-secondary)] max-w-3xl font-light leading-relaxed">
                     Instantly match with premium partners and generate AI itineraries for{' '}
                     <span className="inline-block min-w-[140px] text-emerald-400 font-semibold transition-all duration-500">
                         {destinations[currentDestination]}
@@ -224,14 +224,14 @@ const Hero: React.FC = () => {
                 <div ref={ctaRef} className="mt-12 flex flex-col items-center gap-6">
                     <div className="flex flex-col sm:flex-row gap-6 items-center">
                     <Link to="/plan-journey">
-                        <button className="group relative px-8 py-4 bg-white text-black rounded-full font-bold text-lg hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] overflow-hidden">
+                        <button className="group relative px-8 py-4 bg-[var(--color-text-primary)] text-[var(--color-bg-base)] rounded-full font-bold text-lg hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] overflow-hidden">
                             <span className="relative z-10">Get My Free Quote</span>
-                            <div className="absolute inset-0 bg-gradient-to-r from-emerald-100 to-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-[var(--color-text-primary)]/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                         </button>
                     </Link>
                     
-                    <a href="#how-it-works" className="group flex items-center gap-3 px-8 py-4 text-white font-medium hover:text-emerald-400 transition-colors">
-                        <div className="flex items-center justify-center w-12 h-12 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm group-hover:border-emerald-400/50 group-hover:bg-emerald-400/10 transition-all">
+                    <a href="#how-it-works" className="group flex items-center gap-3 px-8 py-4 text-[var(--color-text-primary)] font-medium hover:text-emerald-400 transition-colors">
+                        <div className="flex items-center justify-center w-12 h-12 rounded-full border border-[var(--color-border-strong)] bg-white/5 backdrop-blur-sm group-hover:border-emerald-400/50 group-hover:bg-emerald-400/10 transition-all">
                             <FaPlay className="text-sm ml-1" />
                         </div>
                         Watch How It Works
@@ -239,7 +239,7 @@ const Hero: React.FC = () => {
                     </div>
                     <Link
                         to="/login"
-                        className="text-sm font-medium text-white/55 transition-colors hover:text-white"
+                        className="text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text-primary)]"
                     >
                         Already have an account? Login
                     </Link>
@@ -248,20 +248,20 @@ const Hero: React.FC = () => {
 
             {/* Orbiting Glass Cards (3D floating effect around hero) */}
             <div className="absolute top-[20%] left-[10%] hidden lg:block animate-[float_8s_ease-in-out_infinite]">
-                <div className="glass-panel p-3 rounded-2xl flex items-center gap-4 transform rotate-[-5deg] border-white/20">
+                <div className="glass-panel p-3 rounded-2xl flex items-center gap-4 transform rotate-[-5deg] border-[var(--color-border-strong)]">
                     <img src="https://images.unsplash.com/photo-1626714486895-6541f53e6b72?q=80&w=150&auto=format&fit=crop" alt="Kashmir" className="w-12 h-12 rounded-xl object-cover" />
                     <div>
-                        <div className="text-sm font-bold text-white">Kashmir</div>
+                        <div className="text-sm font-bold text-[var(--color-text-primary)]">Kashmir</div>
                         <div className="text-xs text-emerald-400">98% Match</div>
                     </div>
                 </div>
             </div>
 
             <div className="absolute bottom-[25%] right-[10%] hidden lg:block animate-[float_6s_ease-in-out_infinite_reverse]">
-                <div className="glass-panel p-3 rounded-2xl flex items-center gap-4 transform rotate-[5deg] border-white/20">
+                <div className="glass-panel p-3 rounded-2xl flex items-center gap-4 transform rotate-[5deg] border-[var(--color-border-strong)]">
                     <img src="https://images.unsplash.com/photo-1596005554384-d293674c91d7?q=80&w=150&auto=format&fit=crop" alt="Bora Bora" className="w-12 h-12 rounded-xl object-cover" />
                     <div>
-                        <div className="text-sm font-bold text-white">Bora Bora</div>
+                        <div className="text-sm font-bold text-[var(--color-text-primary)]">Bora Bora</div>
                         <div className="text-xs text-emerald-400">Instant Quote</div>
                     </div>
                 </div>
@@ -270,7 +270,7 @@ const Hero: React.FC = () => {
             {/* Scroll Indicator */}
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10 opacity-70 animate-bounce">
                 <span className="text-[10px] tracking-[0.3em] uppercase text-emerald-400 mb-1">Scroll to fly</span>
-                <FaChevronDown className="text-white text-lg" />
+                <FaChevronDown className="text-[var(--color-text-primary)] text-lg" />
             </div>
         </section>
     );

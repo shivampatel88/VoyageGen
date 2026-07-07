@@ -89,7 +89,7 @@ const PartnerProfile: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black text-white flex items-center justify-center">
+            <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)] flex items-center justify-center">
                 <FaSpinner className="animate-spin text-4xl text-emerald-500" />
             </div>
         );
@@ -106,21 +106,21 @@ const PartnerProfile: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-black text-white font-sans selection:bg-emerald-500 selection:text-white">
+        <div className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)] font-sans selection:bg-emerald-500 selection:text-[var(--color-text-primary)]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div className="flex flex-col sm:flex-row justify-between items-center mb-12 gap-6">
                     <div className="text-left">
                         <h1 className="text-4xl font-serif font-bold bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent mb-2">
                             My Hotels
                         </h1>
-                        <p className="text-gray-400 max-w-2xl">
+                        <p className="text-[var(--color-text-secondary)] max-w-2xl">
                             Manage your existing hotel properties or add new ones
                         </p>
                     </div>
                     {profiles.length > 0 && (
                         <button
                             onClick={() => handleOpenModal()}
-                            className="px-6 py-3 bg-emerald-500 text-white font-medium rounded-xl hover:bg-emerald-600 transition-colors inline-flex items-center shadow-lg shadow-emerald-500/20"
+                            className="px-6 py-3 bg-emerald-500 text-[var(--color-text-primary)] font-medium rounded-xl hover:bg-emerald-600 transition-colors inline-flex items-center shadow-lg shadow-emerald-500/20"
                         >
                             <FaPlus className="mr-2" /> Add New Hotel
                         </button>
@@ -131,10 +131,10 @@ const PartnerProfile: React.FC = () => {
                     <div className="text-center bg-gray-900 bg-opacity-50 p-12 rounded-xl border border-gray-800">
                         <FaHotel className="text-6xl text-gray-600 mx-auto mb-4" />
                         <h2 className="text-xl font-bold mb-2">No hotels found</h2>
-                        <p className="text-gray-400 mb-6">You haven't added any properties yet.</p>
+                        <p className="text-[var(--color-text-secondary)] mb-6">You haven't added any properties yet.</p>
                         <button
                             onClick={() => handleOpenModal()}
-                            className="px-6 py-3 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors inline-flex items-center"
+                            className="px-6 py-3 bg-emerald-500 text-[var(--color-text-primary)] rounded-lg hover:bg-emerald-600 transition-colors inline-flex items-center"
                         >
                             <FaPlus className="mr-2" /> Add Your First Hotel
                         </button>
@@ -150,11 +150,11 @@ const PartnerProfile: React.FC = () => {
                                 className="bg-gray-900 bg-opacity-50 rounded-xl overflow-hidden border border-gray-800 flex flex-col"
                             >
                                 <div className="p-6 flex-grow">
-                                    <h3 className="text-2xl font-bold text-white mb-2 flex items-center">
+                                    <h3 className="text-2xl font-bold text-[var(--color-text-primary)] mb-2 flex items-center">
                                         <FaHotel className="text-emerald-500 mr-2" />
                                         {profile.companyName || 'Unnamed Hotel'}
                                     </h3>
-                                    <p className="text-gray-400 flex items-center text-sm mb-4">
+                                    <p className="text-[var(--color-text-secondary)] flex items-center text-sm mb-4">
                                         <FaMapMarkerAlt className="mr-1" />
                                         {profile.address?.city || 'No Location'}, {profile.address?.country}
                                     </p>
@@ -166,14 +166,14 @@ const PartnerProfile: React.FC = () => {
                                             {profile.type || 'Hotel'}
                                         </span>
                                     </div>
-                                    <p className="text-gray-300 text-sm line-clamp-3">
+                                    <p className="text-[var(--color-text-secondary)] text-sm line-clamp-3">
                                         {profile.description || 'No description provided.'}
                                     </p>
                                 </div>
-                                <div className="p-4 bg-black/40 border-t border-gray-800">
+                                <div className="p-4 bg-[var(--color-bg-base)]/40 border-t border-gray-800">
                                     <button
                                         onClick={() => handleOpenModal(profile)}
-                                        className="w-full py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors flex items-center justify-center"
+                                        className="w-full py-2 bg-gray-800 hover:bg-gray-700 text-[var(--color-text-primary)] rounded-lg transition-colors flex items-center justify-center"
                                     >
                                         <FaEdit className="mr-2" /> Edit Details
                                     </button>
